@@ -349,6 +349,24 @@
     #form .btn-primary{min-height:54px; margin-top:8px}
     .err{margin:0 0 12px}
 
+    /* ── 주소란 · 색 ── */
+    .addr-field{display:flex; flex-direction:column}
+    .addr-field #picked{order:2} .addr-field .addr-search.done{order:3; align-self:flex-start} .addr-field #pcWrap{order:4}
+    #form input,#form textarea,.addr-search{background:#fffdf8; border:1px solid rgba(34,38,31,.18); border-radius:10px; color:var(--ink);
+      transition:border-color 150ms ease, box-shadow 150ms ease}
+    @media (hover: hover) and (pointer: fine){ #form input:hover,#form textarea:hover,.addr-search:hover{border-color:rgba(34,38,31,.34)} }
+    #form input:focus,#form textarea:focus,.addr-search:focus-visible{outline:none; border-color:var(--pine); box-shadow:0 0 0 3px rgba(46,91,68,.16)}
+    .addr-search{color:var(--ink)} .addr-search .ic{color:var(--pine)}
+    .addr-search:active{transform:scale(.99)}
+    .addr-search.done{background:none; border:0; box-shadow:none; color:var(--pine)}
+    .addr-search.done .ic{width:15px; height:15px}
+    #picked{background:rgba(46,91,68,.07); border:1px solid rgba(46,91,68,.28); border-radius:10px; color:var(--ink)}
+    #picked .zip{color:var(--pine)}
+    #pcWrap{border-radius:10px; border-color:rgba(34,38,31,.18)}
+    .envelope{background-color:#fffdf8; border-radius:8px}
+    #form .btn-primary{border-radius:10px}
+    .err{color:var(--berry)}
+
     @media (prefers-reduced-motion: reduce){
       .enter,.hero-photo.enter{animation:none; opacity:1; transform:none}
       .card3d .face::after{animation:none} .snowfall,.snowfront{display:none}
@@ -420,7 +438,7 @@
         <div class="hint">여권에 쓰는 이름처럼 이름 → 성 순서로 적어 주세요.</div>
       </div>
 
-      <div class="field">
+      <div class="field addr-field">
         <label class="label" for="btnSearch">주소</label>
         <input id="addrShow" type="hidden">
         <button type="button" class="addr-search" id="btnSearch">
