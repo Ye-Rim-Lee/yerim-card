@@ -15,21 +15,22 @@
   <meta property="og:image:alt" content="눈 내린 솔숲 위 Season's Greetings 인사">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#7cc4b8">
+  <meta name="theme-color" content="#121417">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Young+Serif&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
   <style>
     /* ── Pine & Paper 디자인 시스템 토큰 ── */
     :root{
-      --paper:#f3ecdc; --paper-deep:#e8dfc8; --card:#faf6ec;
-      --ink:#2a2a26; --ink-muted:#5c5a50;
-      --pine:#2f5d3e; --pine-deep:#1f3d2a; --sage:#8fae8c;
+      --paper:#efe9e0; --paper-deep:#e2d9cb; --card:#f8f4ec;
+      --ink:#22261f; --ink-muted:#5f6158;
+      --pine:#2e5b44; --pine-deep:#1f3d2a; --sage:#8fae8c;
       --berry:#be241c; --on-berry:#faf6ec; --on-pine:#f3ecdc;
       --sky:#7cc4b8; --sky-pale:#cfe7e0;
-      --tinsel:#a9afb3; --rule:#cfc4a8; --border-strong:#7a7563; --focus:var(--berry);
+      --tinsel:#a9afb3; --rule:#d6cbb9; --border-strong:#7d7a6e; --focus:var(--berry);
       --shadow-offset:4px 4px 0 #1f3d2a;
+      --night:#121417; --night-2:#1b1e21; --cream:#f5efe3; --cream-muted:#c9c2b4;
 
       --script:"Great Vibes","Gowun Batang",cursive;
       --display:"Young Serif","Gowun Batang",Georgia,serif;
@@ -38,17 +39,6 @@
 
       --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:40px; --space-6:64px;
       --radius-sm:3px; --radius-pill:999px;
-    }
-    @media (prefers-color-scheme: dark){
-      :root{
-        --paper:#17221c; --paper-deep:#1f2d25; --card:#22322a;
-        --ink:#f1ead8; --ink-muted:#b9b6a6;
-        --pine:#7fb08a; --pine-deep:#0f1913; --sage:#4c7656;
-        --berry:#f47366; --on-berry:#17221c; --on-pine:#17221c;
-        --sky:#2e6b66; --sky-pale:#20403d;
-        --tinsel:#8a9196; --rule:#34463b; --border-strong:#6f8577;
-        --shadow-offset:4px 4px 0 #0b120e;
-      }
     }
 
     *{box-sizing:border-box}
@@ -160,64 +150,76 @@
     /* 아이콘용 작은 소나무 */
     .mini{--mini-t:var(--pine)}
     .video .ph .mini{--mini-t:var(--sage)}
-    /* ── 오두막 장면 ── */
+
+    /* ── 첫 화면: 눈 내린 창가 ── */
     body{background:var(--paper)}
-    .scene{position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; background:var(--paper-deep)}
-    .room{position:absolute; inset:0; width:100%; height:100%; display:block}
-    .room .wall{fill:var(--paper-deep)} .room .plank{stroke:var(--rule); stroke-width:1}
-    .s-eyebrow{font-family:var(--sans); font-size:10px; letter-spacing:.3em; fill:var(--ink)}
-    .s-greet{font-family:var(--script); font-size:48px; fill:var(--ink)}
-    .s-title{font-family:var(--display); font-size:19px; fill:var(--ink)}
-    .room .frame{fill:var(--pine)} .room .sill{fill:var(--pine-deep)}
-    .room .sky{fill:var(--sky)} .room .moon{fill:var(--paper)}
-    .room .t-dark{fill:var(--pine-deep)} .room .t-mid{fill:var(--pine)} .room .t-light{fill:var(--sage)}
-    .room .trunk,.room .roof,.room .pot,.room .berry,.room .seal{fill:var(--berry)}
-    .room .wall-h,.room .snowground{fill:var(--paper)} .room .door{fill:var(--pine-deep)} .room .lamp{fill:var(--tinsel)}
-    .room .tinsel{fill:none; stroke:var(--tinsel); stroke-width:1.6; stroke-dasharray:1.5 3; stroke-linecap:round}
-    .room .garland{fill:none; stroke:var(--pine-deep); stroke-width:7; stroke-linecap:round}
-    .room .desk-top{fill:var(--pine)} .room .desk-front{fill:var(--pine-deep)}
-    .room .drawer{fill:none; stroke:var(--pine); stroke-width:2}
-    .room .holder{fill:var(--pine-deep)} .room .wax{fill:var(--card)}
-    .room .flame-out{fill:var(--berry)} .room .flame-in{fill:var(--card)}
-    .room .star{fill:var(--tinsel)}
-    .flame{transform-box:fill-box; transform-origin:50% 100%; animation:flicker 2.4s ease-in-out infinite}
-    @keyframes flicker{0%,100%{transform:scale(1,1)} 30%{transform:scale(.92,1.06)} 60%{transform:scale(1.04,.95)}}
-    .flake-s{fill:var(--paper); animation:fall linear infinite}
-    @keyframes fall{from{transform:translate(0,-12px)} to{transform:translate(var(--dx),236px)}}
+    .hero{position:relative; height:100vh; height:100svh; min-height:600px; background:var(--night); overflow:hidden; color:var(--cream)}
+    .hero-photo{position:absolute; inset:0; margin:0 auto; width:100%; height:100%; max-width:calc(100svh * .92); object-fit:cover; object-position:50% 42%; display:block}
+    .snowfall{position:absolute; inset:0; pointer-events:none}
+    .hero-top{position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 5.5svh); text-align:center; padding:0 var(--space-3)}
+    .hero-top .eyebrow{color:var(--cream-muted); letter-spacing:.3em; font-size:11px}
+    .hero-greet{font-family:var(--script); font-weight:400; font-size:clamp(54px, 15.5vw, 92px); line-height:1; margin:10px 0 6px; color:var(--cream)}
+    .hero-title{font-family:var(--serif); font-weight:400; font-size:clamp(18px, 4.9vw, 24px); margin:0; color:var(--cream); word-break:keep-all}
+    .hero-top,.hero-greet,.hero-title,.card3d,.hero-hint{text-shadow:0 1px 0 rgba(0,0,0,.35)}
 
-    .card-btn{cursor:pointer; outline:none}
-    .card-body{transform:translate(200px,644px) rotate(-5deg); transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-    .card-btn:hover .card-body,.card-btn:focus-visible .card-body{transform:translate(200px,636px) rotate(-3deg)}
-    .card-btn.lift .card-body{transform:translate(200px,600px) rotate(0deg) scale(1.12)}
-    .card-hit{fill:transparent}
-    .card-shadow{fill:var(--pine-deep)} .card-face{fill:var(--card); stroke:var(--rule); stroke-width:1}
-    .card-inner{fill:none; stroke:var(--tinsel); stroke-width:1.5; stroke-dasharray:2 3}
-    .card-ring{fill:none; stroke:var(--berry); stroke-width:2; stroke-dasharray:6 5; animation:ring 1.8s ease-in-out infinite}
-    .card-btn.opened .card-ring{display:none}
-    .card-btn:focus-visible .card-ring{stroke-width:3; animation:none}
-    @keyframes ring{0%,100%{opacity:.2} 50%{opacity:1}}
-    .card-for{font-family:var(--script); font-size:22px; fill:var(--ink)}
-    .s-hint{font-family:var(--sans); font-size:15px; letter-spacing:.04em; fill:var(--on-pine)}
+    .hero-bottom{position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 4.5svh); display:flex; flex-direction:column; align-items:center; gap:14px}
+    .card3d{appearance:none; border:0; padding:0; background:none; cursor:pointer; perspective:900px; -webkit-tap-highlight-color:transparent}
+    .card3d .face{position:relative; display:block; width:124px; height:166px; background:var(--cream); color:var(--ink);
+      transform:rotate(-4deg); box-shadow:5px 6px 0 #050607; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s}
+    .card3d .face::before{content:""; position:absolute; inset:8px; border:1.5px dotted #a9a395}
+    .card3d .face::after{content:""; position:absolute; inset:-9px; border:1.5px dashed var(--cream); opacity:.0; animation:halo 2.2s ease-in-out 1.6s infinite}
+    .card3d:hover .face,.card3d:focus-visible .face{transform:rotate(-2deg) translateY(-2px); box-shadow:6px 8px 0 #050607}
+    .card3d:active .face{transform:rotate(-2deg) translateY(1px); box-shadow:3px 4px 0 #050607}
+    .card3d.lift .face{transform:rotate(0) translateY(-14px) scale(1.06)}
+    .card3d:focus-visible{outline:none} .card3d:focus-visible .face{outline:2px solid var(--cream); outline-offset:6px}
+    @keyframes halo{0%,100%{opacity:0} 50%{opacity:.75}}
+    .card3d .tree{position:absolute; left:50%; top:26px; width:22px; height:30px; margin-left:-11px; --mini-t:var(--pine)}
+    .card3d .for{position:absolute; left:0; right:0; top:68px; font-family:var(--script); font-size:27px; line-height:1; text-shadow:none}
+    .card3d .seal{position:absolute; left:50%; bottom:24px; width:16px; height:16px; margin-left:-8px; border-radius:var(--radius-pill); background:var(--berry)}
+    .hero-hint{font-family:var(--sans); font-size:14px; letter-spacing:.06em; color:var(--cream); margin:0}
 
-    /* ── 영상 무대 ── */
-    .stage{position:fixed; inset:0; z-index:20; background:var(--pine-deep); display:grid; place-items:center; padding:var(--space-3);
-      opacity:0; visibility:hidden; transition:opacity .45s ease, visibility 0s linear .45s}
-    .stage.open{opacity:1; visibility:visible; transition:opacity .45s ease}
-    .stage-inner{width:min(100%, 720px); text-align:center}
-    .screen{background:var(--card); padding:var(--space-2); border:1px solid var(--rule); box-shadow:4px 4px 0 #0b120e; margin:0 auto}
-    .screen.h{width:100%} .screen.v{width:min(100%, 46vh)}
+    /* 첫 화면 등장: 한 번만 */
+    .enter{opacity:0; transform:translateY(14px); animation:enter .9s cubic-bezier(.2,.8,.2,1) forwards}
+    .enter.d1{animation-delay:.15s} .enter.d2{animation-delay:.35s} .enter.d3{animation-delay:.6s} .enter.d4{animation-delay:.9s}
+    .hero-photo.enter{transform:scale(1.04); animation:enterPhoto 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+    @keyframes enter{to{opacity:1; transform:none}}
+    @keyframes enterPhoto{to{opacity:1; transform:none}}
+
+    /* ── 영상: 촛불 아래 ── */
+    .stage{position:fixed; inset:0; z-index:20; background:#050505; opacity:0; visibility:hidden; transition:opacity .5s ease, visibility 0s linear .5s; overflow:hidden}
+    .stage.open{opacity:1; visibility:visible; transition:opacity .5s ease}
+    .stage-photo{position:absolute; left:0; right:0; bottom:0; height:52%; width:100%; object-fit:cover; object-position:58% 40%}
+    .stage-inner{position:relative; z-index:1; width:min(100% - 32px, 760px); margin:calc(env(safe-area-inset-top) + 9svh) auto 0; text-align:center}
+    @media (min-aspect-ratio: 1/1){ .stage-photo{height:100%; object-position:70% 50%} .stage-inner{margin-top:8svh; width:min(100% - 64px, 64svh * 1.6)} }
+    .screen{background:#000; margin:0 auto; box-shadow:0 0 0 1px rgba(245,239,227,.18)}
+    .screen.h{width:100%} .screen.v{width:min(100%, 44svh)}
     .screen>#player,.screen iframe{display:block; width:100%; border:0; background:#000}
     .screen.h>#player,.screen.h iframe{aspect-ratio:16/9} .screen.v>#player,.screen.v iframe{aspect-ratio:9/16}
-    .stage-cap{font-family:var(--serif); font-size:13px; color:var(--on-pine); margin:var(--space-3) 0 var(--space-2)}
+    .stage-cap{font-family:var(--serif); font-size:13px; color:var(--cream-muted); margin:var(--space-3) 0 var(--space-2)}
     .skip{appearance:none; background:none; border:0; cursor:pointer; font-family:var(--sans); font-size:15px; letter-spacing:.02em;
-      color:var(--on-pine); text-decoration:underline; text-underline-offset:4px; padding:var(--space-2)}
-    .skip.loud{background:var(--berry); color:var(--on-berry); text-decoration:none; border-radius:var(--radius-sm); padding:11px var(--space-3)}
+      color:var(--cream); padding:12px var(--space-3); min-height:44px; background-image:linear-gradient(currentColor,currentColor);
+      background-size:100% 1px; background-repeat:no-repeat; background-position:50% calc(100% - 10px); transition:background-size .25s}
+    .skip:hover{background-size:0 1px}
+    .skip.loud{background:var(--cream); color:var(--ink); border-radius:var(--radius-sm); background-image:none}
 
-    .letter{padding-top:var(--space-5)}
-    .letter .intro{padding-top:0}
-    .replay{appearance:none; background:none; border:1px solid var(--border-strong); border-radius:var(--radius-sm); cursor:pointer;
-      font-family:var(--sans); font-size:14px; color:var(--pine); padding:7px 14px; margin-top:var(--space-2)}
-    @media (prefers-reduced-motion: reduce){ .flake-s,.flame,.card-ring{animation:none} .card-body,.stage{transition:none} }
+    /* ── 편지와 주소 ── */
+    .letter{padding:var(--space-6) 0 var(--space-5)}
+    .letter-photo{display:block; width:100%; aspect-ratio:4/3; object-fit:cover; margin:0 0 var(--space-5); background:var(--night-2)}
+    .letter-lead{font-family:var(--serif); font-size:clamp(21px, 5.6vw, 26px); line-height:1.65; margin:0 0 var(--space-3); word-break:keep-all; letter-spacing:-.01em}
+    .replay{appearance:none; background:none; border:1px solid var(--border-strong); border-radius:var(--radius-sm); cursor:pointer; min-height:44px;
+      font-family:var(--sans); font-size:14px; color:var(--pine); padding:0 16px; margin:0 0 var(--space-5); transition:transform .15s, background .15s}
+    .replay:hover{background:var(--card); transform:translateY(-1px)} .replay:active{transform:translateY(1px)}
+    .btn{transition:transform .15s, box-shadow .15s}
+    .btn-pine:hover{transform:translateY(-1px)} .btn-pine:active{transform:translateY(1px)}
+    .btn-primary:hover{transform:translateY(-1px)}
+    footer .credits{margin-top:var(--space-2); font-size:12px; line-height:1.6; color:var(--ink-muted)}
+    footer .credits a{color:inherit; text-underline-offset:3px}
+
+    @media (prefers-reduced-motion: reduce){
+      .enter,.hero-photo.enter{animation:none; opacity:1; transform:none}
+      .card3d .face::after{animation:none} .snowfall{display:none} .stage{transition:none}
+    }
+
   </style>
 </head>
 <body>
@@ -229,64 +231,25 @@
   </symbol>
 </svg>
 
-<section class="scene" id="scene" aria-label="오두막 책상 위의 카드">
-  <svg class="room" viewBox="0 0 400 820" preserveAspectRatio="xMidYMid meet">
-    <defs><clipPath id="glass"><rect x="70" y="248" width="260" height="220"/></clipPath></defs>
-    <rect class="wall" x="-600" y="-800" width="1600" height="1440"/>
-    <g><line class="plank" x1="-560" y1="-800" x2="-560" y2="640"/><line class="plank" x1="-520" y1="-800" x2="-520" y2="640"/><line class="plank" x1="-480" y1="-800" x2="-480" y2="640"/><line class="plank" x1="-440" y1="-800" x2="-440" y2="640"/><line class="plank" x1="-400" y1="-800" x2="-400" y2="640"/><line class="plank" x1="-360" y1="-800" x2="-360" y2="640"/><line class="plank" x1="-320" y1="-800" x2="-320" y2="640"/><line class="plank" x1="-280" y1="-800" x2="-280" y2="640"/><line class="plank" x1="-240" y1="-800" x2="-240" y2="640"/><line class="plank" x1="-200" y1="-800" x2="-200" y2="640"/><line class="plank" x1="-160" y1="-800" x2="-160" y2="640"/><line class="plank" x1="-120" y1="-800" x2="-120" y2="640"/><line class="plank" x1="-80" y1="-800" x2="-80" y2="640"/><line class="plank" x1="-40" y1="-800" x2="-40" y2="640"/><line class="plank" x1="0" y1="-800" x2="0" y2="640"/><line class="plank" x1="40" y1="-800" x2="40" y2="640"/><line class="plank" x1="80" y1="-800" x2="80" y2="640"/><line class="plank" x1="120" y1="-800" x2="120" y2="640"/><line class="plank" x1="160" y1="-800" x2="160" y2="640"/><line class="plank" x1="200" y1="-800" x2="200" y2="640"/><line class="plank" x1="240" y1="-800" x2="240" y2="640"/><line class="plank" x1="280" y1="-800" x2="280" y2="640"/><line class="plank" x1="320" y1="-800" x2="320" y2="640"/><line class="plank" x1="360" y1="-800" x2="360" y2="640"/><line class="plank" x1="400" y1="-800" x2="400" y2="640"/><line class="plank" x1="440" y1="-800" x2="440" y2="640"/><line class="plank" x1="480" y1="-800" x2="480" y2="640"/><line class="plank" x1="520" y1="-800" x2="520" y2="640"/><line class="plank" x1="560" y1="-800" x2="560" y2="640"/><line class="plank" x1="600" y1="-800" x2="600" y2="640"/><line class="plank" x1="640" y1="-800" x2="640" y2="640"/><line class="plank" x1="680" y1="-800" x2="680" y2="640"/><line class="plank" x1="720" y1="-800" x2="720" y2="640"/><line class="plank" x1="760" y1="-800" x2="760" y2="640"/><line class="plank" x1="800" y1="-800" x2="800" y2="640"/><line class="plank" x1="840" y1="-800" x2="840" y2="640"/><line class="plank" x1="880" y1="-800" x2="880" y2="640"/><line class="plank" x1="920" y1="-800" x2="920" y2="640"/></g>
-    <text class="s-eyebrow" x="200" y="118" text-anchor="middle">SEASON 2026–27</text>
-    <text class="s-greet" x="200" y="168" text-anchor="middle">Season's Greetings</text>
-    <text class="s-title" x="200" y="206" text-anchor="middle">연말 잘 보내고 계신가요!</text>
-
-    <rect class="frame" x="58" y="236" width="284" height="244"/>
-    <g clip-path="url(#glass)">
-      <rect class="sky" x="70" y="248" width="260" height="220"/>
-      <circle class="moon" cx="292" cy="284" r="13"/>
-      <rect class="trunk" x="57.8" y="444.8" width="4.5" height="7.2"/><polygon class="t-light" points="60.0,419.6 41.4,444.8 78.6,444.8"/><polygon class="t-light" points="60.0,402.2 45.5,427.4 74.5,427.4"/><polygon class="t-light" points="60.0,384.9 49.6,410.0 70.4,410.0"/><rect class="trunk" x="76.8" y="443.1" width="5.5" height="8.9"/><polygon class="t-light" points="79.5,412.0 56.6,443.1 102.5,443.1"/><polygon class="t-light" points="79.5,390.5 61.6,421.6 97.4,421.6"/><polygon class="t-light" points="79.5,369.1 66.7,400.2 92.4,400.2"/><rect class="trunk" x="95.1" y="444.6" width="4.6" height="7.4"/><polygon class="t-light" points="97.4,418.8 78.3,444.6 116.4,444.6"/><polygon class="t-light" points="97.4,401.0 82.5,426.8 112.2,426.8"/><polygon class="t-light" points="97.4,383.1 86.7,409.0 108.0,409.0"/><rect class="trunk" x="114.7" y="442.5" width="5.9" height="9.5"/><polygon class="t-light" points="117.7,409.2 93.1,442.5 142.3,442.5"/><polygon class="t-light" points="117.7,386.2 98.5,419.5 136.9,419.5"/><polygon class="t-light" points="117.7,363.3 103.9,396.5 131.4,396.5"/><rect class="trunk" x="133.2" y="443.6" width="5.2" height="8.4"/><polygon class="t-light" points="135.8,414.1 114.0,443.6 157.5,443.6"/><polygon class="t-light" points="135.8,393.8 118.8,423.2 152.8,423.2"/><polygon class="t-light" points="135.8,373.4 123.6,402.9 148.0,402.9"/><rect class="trunk" x="149.6" y="445.4" width="4.1" height="6.6"/><polygon class="t-light" points="151.7,422.2 134.6,445.4 168.8,445.4"/><polygon class="t-light" points="151.7,406.3 138.4,429.4 165.0,429.4"/><polygon class="t-light" points="151.7,390.3 142.1,413.4 161.2,413.4"/><rect class="trunk" x="165.9" y="443.3" width="5.4" height="8.7"/><polygon class="t-light" points="168.6,412.8 146.2,443.3 191.1,443.3"/><polygon class="t-light" points="168.6,391.8 151.1,422.3 186.2,422.3"/><polygon class="t-light" points="168.6,370.7 156.1,401.2 181.2,401.2"/><rect class="trunk" x="180.3" y="442.5" width="5.9" height="9.5"/><polygon class="t-light" points="183.2,409.4 158.8,442.5 207.6,442.5"/><polygon class="t-light" points="183.2,386.6 164.1,419.7 202.3,419.7"/><polygon class="t-light" points="183.2,363.7 169.5,396.8 196.9,396.8"/><rect class="trunk" x="196.8" y="444.6" width="4.6" height="7.4"/><polygon class="t-light" points="199.1,418.5 179.8,444.6 218.3,444.6"/><polygon class="t-light" points="199.1,400.6 184.1,426.6 214.0,426.6"/><polygon class="t-light" points="199.1,382.6 188.3,408.6 209.8,408.6"/><rect class="trunk" x="210.2" y="441.8" width="6.3" height="10.2"/><polygon class="t-light" points="213.4,406.1 187.1,441.8 239.7,441.8"/><polygon class="t-light" points="213.4,381.5 192.9,417.2 233.9,417.2"/><polygon class="t-light" points="213.4,356.9 198.7,392.6 228.1,392.6"/><rect class="trunk" x="230.3" y="442.2" width="6.0" height="9.8"/><polygon class="t-light" points="233.3,408.1 208.1,442.2 258.5,442.2"/><polygon class="t-light" points="233.3,384.6 213.7,418.7 253.0,418.7"/><polygon class="t-light" points="233.3,361.0 219.2,395.1 247.4,395.1"/><rect class="trunk" x="250.2" y="445.3" width="4.2" height="6.7"/><polygon class="t-light" points="252.2,421.7 234.9,445.3 269.6,445.3"/><polygon class="t-light" points="252.2,405.5 238.7,429.0 265.8,429.0"/><polygon class="t-light" points="252.2,389.3 242.5,412.8 262.0,412.8"/><rect class="trunk" x="266.3" y="443.6" width="5.2" height="8.4"/><polygon class="t-light" points="268.9,414.2 247.2,443.6 290.5,443.6"/><polygon class="t-light" points="268.9,394.0 252.0,423.3 285.8,423.3"/><polygon class="t-light" points="268.9,373.7 256.7,403.1 281.0,403.1"/><rect class="trunk" x="280.7" y="442.0" width="6.2" height="10.0"/><polygon class="t-light" points="283.8,406.9 257.9,442.0 309.7,442.0"/><polygon class="t-light" points="283.8,382.6 263.6,417.7 304.0,417.7"/><polygon class="t-light" points="283.8,358.4 269.3,393.5 298.3,393.5"/><rect class="trunk" x="298.5" y="444.8" width="4.4" height="7.2"/><polygon class="t-light" points="300.7,419.8 282.3,444.8 319.2,444.8"/><polygon class="t-light" points="300.7,402.5 286.3,427.5 315.2,427.5"/><polygon class="t-light" points="300.7,385.2 290.4,410.2 311.1,410.2"/><rect class="trunk" x="319.1" y="445.0" width="4.4" height="7.0"/><polygon class="t-light" points="321.3,420.3 303.1,445.0 339.5,445.0"/><polygon class="t-light" points="321.3,403.2 307.1,427.9 335.5,427.9"/><polygon class="t-light" points="321.3,386.2 311.1,410.9 331.5,410.9"/><rect class="trunk" x="340.2" y="443.8" width="5.1" height="8.2"/><polygon class="t-light" points="342.7,415.0 321.4,443.8 364.0,443.8"/><polygon class="t-light" points="342.7,395.1 326.1,423.9 359.3,423.9"/><polygon class="t-light" points="342.7,375.2 330.8,404.0 354.6,404.0"/>
-      <rect class="snowground" x="70" y="448" width="260" height="20"/>
-      <rect class="wall-h" x="236" y="426" width="34" height="26"/><rect class="trunk" x="260" y="408" width="5" height="12"/><polygon class="roof" points="231,426 253,409 275,426"/><polyline class="tinsel" points="231,426 253,409 275,426"/><rect class="door" x="249" y="438" width="8" height="14"/><rect class="lamp" x="240" y="432" width="6" height="6"/>
-      <rect class="trunk" x="61.2" y="460.9" width="5.6" height="9.1"/><polygon class="t-dark" points="64.0,429.3 40.6,460.9 87.4,460.9"/><polygon class="t-dark" points="64.0,407.4 45.8,439.1 82.2,439.1"/><polygon class="t-dark" points="64.0,385.5 50.9,417.2 77.1,417.2"/><rect class="trunk" x="83.3" y="461.8" width="5.1" height="8.2"/><polygon class="t-mid" points="85.8,433.1 64.6,461.8 107.1,461.8"/><polygon class="t-mid" points="85.8,413.2 69.3,442.0 102.4,442.0"/><polygon class="t-mid" points="85.8,393.4 74.0,422.1 97.7,422.1"/><rect class="trunk" x="99.5" y="458.1" width="7.4" height="11.9"/><polygon class="t-dark" points="103.2,416.6 72.5,458.1 133.9,458.1"/><polygon class="t-dark" points="103.2,387.9 79.3,429.4 127.1,429.4"/><polygon class="t-dark" points="103.2,359.2 86.0,400.7 120.4,400.7"/><rect class="trunk" x="119.0" y="458.6" width="7.1" height="11.4"/><polygon class="t-mid" points="122.6,418.6 93.1,458.6 152.1,458.6"/><polygon class="t-mid" points="122.6,391.1 99.6,431.0 145.6,431.0"/><polygon class="t-mid" points="122.6,363.5 106.1,403.4 139.1,403.4"/><rect class="trunk" x="137.8" y="457.6" width="7.7" height="12.4"/><polygon class="t-dark" points="141.7,414.1 109.5,457.6 173.8,457.6"/><polygon class="t-dark" points="141.7,384.0 116.6,427.5 166.7,427.5"/><polygon class="t-dark" points="141.7,354.0 123.7,397.5 159.6,397.5"/><rect class="trunk" x="164.1" y="458.7" width="7.0" height="11.3"/><polygon class="t-mid" points="167.6,419.3 138.5,458.7 196.7,458.7"/><polygon class="t-mid" points="167.6,392.0 144.9,431.5 190.3,431.5"/><polygon class="t-mid" points="167.6,364.8 151.3,404.2 183.9,404.2"/><rect class="trunk" x="189.0" y="459.7" width="6.4" height="10.3"/><polygon class="t-dark" points="192.2,423.5 165.5,459.7 218.9,459.7"/><polygon class="t-dark" points="192.2,398.5 171.4,434.7 213.0,434.7"/><polygon class="t-dark" points="192.2,373.5 177.3,409.7 207.2,409.7"/><rect class="trunk" x="214.1" y="462.1" width="4.9" height="7.9"/><polygon class="t-mid" points="216.5,434.6 196.2,462.1 236.8,462.1"/><polygon class="t-mid" points="216.5,415.6 200.7,443.1 232.4,443.1"/><polygon class="t-mid" points="216.5,396.6 205.1,424.1 227.9,424.1"/><rect class="trunk" x="298.7" y="458.3" width="7.2" height="11.7"/><polygon class="t-dark" points="302.3,417.5 272.1,458.3 332.4,458.3"/><polygon class="t-dark" points="302.3,389.3 278.8,430.1 325.8,430.1"/><polygon class="t-dark" points="302.3,361.1 285.4,401.9 319.2,401.9"/><rect class="trunk" x="317.5" y="457.8" width="7.6" height="12.2"/><polygon class="t-mid" points="321.3,415.2 289.8,457.8 352.8,457.8"/><polygon class="t-mid" points="321.3,385.7 296.7,428.4 345.8,428.4"/><polygon class="t-mid" points="321.3,356.3 303.7,398.9 338.9,398.9"/>
-      <g id="snow"></g>
-    </g>
-    <rect class="frame" x="197" y="248" width="6" height="220"/>
-    <rect class="frame" x="70" y="355" width="260" height="6"/>
-    <rect class="sill" x="46" y="478" width="308" height="14"/>
-    <path class="garland" d="M52,232 Q70,252 89,232 Q107,252 126,232 Q144,252 163,232 Q181,252 200,232 Q218,252 237,232 Q255,252 274,232 Q292,252 311,232 Q329,252 348,232"/>
-    <circle class="berry" cx="70" cy="242" r="3.4"/><circle class="berry" cx="107" cy="242" r="3.4"/><circle class="berry" cx="144" cy="242" r="3.4"/><circle class="berry" cx="181" cy="242" r="3.4"/><circle class="berry" cx="218" cy="242" r="3.4"/><circle class="berry" cx="255" cy="242" r="3.4"/><circle class="berry" cx="292" cy="242" r="3.4"/><circle class="berry" cx="329" cy="242" r="3.4"/>
-
-    <rect class="desk-top" x="-600" y="640" width="1600" height="36"/>
-    <rect class="desk-front" x="-600" y="676" width="1600" height="900"/>
-    <rect class="drawer" x="140" y="694" width="120" height="40"/>
-    <circle class="berry" cx="200" cy="714" r="4"/>
-
-    <g class="candle">
-      <rect class="holder" x="60" y="632" width="44" height="8"/>
-      <rect class="wax" x="74" y="580" width="16" height="52"/>
-      <g class="flame"><path class="flame-out" d="M82,552 C92,566 90,578 82,580 C74,578 72,566 82,552Z"/><path class="flame-in" d="M82,564 C86,570 85,576 82,577 C79,576 78,570 82,564Z"/></g>
-    </g>
-    <g class="pot-tree">
-      <polygon class="t-dark" points="328,548 310,574 346,574"/><polygon class="t-dark" points="328,560 306,590 350,590"/><polygon class="t-dark" points="328,574 302,608 354,608"/>
-      <polygon class="star" points="328,540 330,546 336,546 331,550 333,556 328,552 323,556 325,550 320,546 326,546"/>
-      <polygon class="pot" points="312,608 344,608 340,640 316,640"/>
-    </g>
-
-    <g id="card" class="card-btn" role="button" tabindex="0" aria-label="카드 열기">
-      <g class="card-body">
-        <rect class="card-hit" x="-64" y="-152" width="128" height="166"/>
-        <rect class="card-ring" x="-60" y="-148" width="120" height="158"/>
-        <rect class="card-shadow" x="-48" y="-134" width="104" height="140"/>
-        <rect class="card-face" x="-52" y="-138" width="104" height="140"/>
-        <rect class="card-inner" x="-44" y="-130" width="88" height="124"/>
-        <use href="#tree" x="-11" y="-114" width="22" height="30" class="mini"/>
-        <text class="card-for" x="0" y="-48" text-anchor="middle">For you</text>
-        <circle class="seal" cx="0" cy="-26" r="7"/>
-      </g>
-    </g>
-    <text class="s-hint" id="hint" x="200" y="770" text-anchor="middle">카드를 눌러 열어 보세요</text>
-  </svg>
-</section>
+<header class="hero">
+  <img class="hero-photo enter" src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=1470"
+       alt="커튼이 드리운 창 너머로 눈 쌓인 나뭇가지가 보이는 저녁" fetchpriority="high">
+  <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
+  <div class="hero-top">
+    <div class="eyebrow enter d1">SEASON 2026–27</div>
+    <h1 class="hero-greet enter d2">Season's Greetings</h1>
+    <p class="hero-title enter d3">연말 잘 보내고 계신가요!</p>
+  </div>
+  <div class="hero-bottom enter d4">
+    <button type="button" class="card3d" id="card" aria-label="카드 열기">
+      <span class="face"><svg class="tree"><use href="#tree"/></svg><span class="for">For you</span><span class="seal"></span></span>
+    </button>
+    <p class="hero-hint" id="hint">카드를 눌러 열어 보세요</p>
+  </div>
+</header>
 
 <div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="영상편지" aria-hidden="true">
+  <img class="stage-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Candle_1_(Unsplash).jpg?width=1600" alt="" loading="lazy">
   <div class="stage-inner">
     <div class="screen" id="screen"><div id="player"></div></div>
     <p class="stage-cap" id="stageCap"></p>
@@ -295,10 +258,9 @@
 </div>
 
 <div class="wrap letter" id="letter" hidden>
-  <section class="intro">
-    <p class="body-lg" id="lead"></p>
-    <button type="button" class="replay" id="replay">영상 다시 보기</button>
-  </section>
+  <img class="letter-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Snowy_Hervanta_evening_(5283088757).jpg?width=1400" alt="가로등 불빛에 물든, 눈 덮인 나뭇가지" loading="lazy">
+  <p class="letter-lead" id="lead"></p>
+  <button type="button" class="replay" id="replay">영상 다시 보기</button>
 
   <main class="card">
     <form id="form" novalidate>
@@ -370,6 +332,9 @@
 
 <footer>
   <p class="caption" id="foot"></p>
+  <p class="credits">Photographs: <a href="https://commons.wikimedia.org/wiki/File:View_of_window_and_curtain_with_outside_after_a_snowfall.JPG">Tomwsulcer</a> (CC0) ·
+    <a href="https://commons.wikimedia.org/wiki/File:Candle_1_(Unsplash).jpg">David Monje</a> (CC0) ·
+    <a href="https://commons.wikimedia.org/wiki/File:Snowy_Hervanta_evening_(5283088757).jpg">Miia Ranta</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>) — via Wikimedia Commons</p>
 </footer>
 
 <script>
@@ -420,27 +385,34 @@
   if (BOOT.to && !/\s/.test(BOOT.to) && BOOT.to.length >= 3) $('nameKo').value = BOOT.to;
 
 
+
   // ───── 카드 → 영상 → 주소 ─────
   var ytId = (BOOT.video.match(/youtube\.com\/embed\/([\w-]{11})/) || [])[1];
   var stage = $('stage'), screen = $('screen'), card = $('card');
-  var yt = null, ytReady = false, wantPlay = false, opened = false;
+  var yt = null, ytReady = false, wantPlay = false;
   screen.className = 'screen ' + (BOOT.vertical ? 'v' : 'h');
   $('stageCap').textContent = meI + '의 영상편지';
 
-  // 창밖 눈
+  // 창가에 내리는 눈 (가볍게)
   (function(){
-    var g = $('snow'), NS = 'http://www.w3.org/2000/svg';
-    for (var i = 0; i < 70; i++) {
-      var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', (60 + Math.random() * 280).toFixed(1));
-      c.setAttribute('cy', (240 + Math.random() * 10).toFixed(1));
-      c.setAttribute('r', (0.8 + Math.random() * 1.8).toFixed(1));
-      c.setAttribute('class', 'flake-s');
-      c.style.setProperty('--dx', ((Math.random() - .5) * 40).toFixed(0) + 'px');
-      c.style.animationDuration = (6 + Math.random() * 8).toFixed(1) + 's';
-      c.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
-      g.appendChild(c);
+    var cv = $('snowfall'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ctx = cv.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [], run = true;
+    function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    size(); addEventListener('resize', size);
+    var n = Math.round(Math.min(90, W * H / 9000));
+    for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.8, v: .25 + Math.random() * .7, s: Math.random() * 6 });
+    function tick(t){
+      if (!run) return;
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(245,239,227,.85)';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i]; f.y += f.v; f.x += Math.sin(t / 1600 + f.s) * .25;
+        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      requestAnimationFrame(tick);
     }
+    requestAnimationFrame(tick);
+    new IntersectionObserver(function(e){ var vis = e[0].isIntersecting; if (vis && !run) { run = true; requestAnimationFrame(tick); } else if (!vis) run = false; }).observe(cv);
   })();
 
   if (ytId) {
@@ -487,15 +459,12 @@
   }
   function toLetter(){
     closeStage();
-    opened = true;
-    card.classList.add('opened');
     $('hint').textContent = '아래로 내려 주소를 남겨 주세요 ↓';
     var letter = $('letter');
     letter.hidden = false;
     setTimeout(function(){ letter.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
   }
   card.addEventListener('click', openStage);
-  card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStage(); } });
   $('skip').addEventListener('click', toLetter);
   $('replay').addEventListener('click', function(){
     if (ytId && yt && ytReady) { try { yt.seekTo(0); } catch (e) {} }
