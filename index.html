@@ -88,6 +88,12 @@
     .video iframe{width:100%; height:100%; border:0; display:block}
     .video .ph{height:100%; display:grid; place-content:center; justify-items:center; gap:var(--space-2); color:var(--on-pine); font-size:15px}
     .video .ph svg{width:36px; height:48px}
+    .video .frame{position:relative}
+    .poster{position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; cursor:pointer; background:var(--pine-deep)}
+    .poster img{width:100%; height:100%; object-fit:cover; display:block}
+    .poster .play{position:absolute; left:50%; top:50%; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:var(--radius-pill);
+      background:var(--berry); box-shadow:var(--shadow-offset); display:grid; place-items:center}
+    .poster .play svg{width:20px; height:22px; margin-left:4px; fill:var(--on-berry)}
     .video .caption{text-align:center; margin-top:var(--space-2)}
 
     /* 폼 카드 */
@@ -304,13 +310,31 @@
   var frame = document.createElement('div');
   frame.className = 'frame';
   v.appendChild(frame);
-  if (BOOT.video) {
+  var ytId = (BOOT.video.match(/youtube\.com\/embed\/([\w-]{11})/) || [])[1];
+  function makePlayer(src){
     var f = document.createElement('iframe');
-    f.src = BOOT.video;
+    f.src = src;
     f.title = meI + '의 영상편지';
     f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
     f.setAttribute('allowfullscreen', '');
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    return f;
+  }
+  if (ytId) {
+    // 처음엔 썸네일 + 작은 재생 버튼만 보여 주고, 누르면 컨트롤 없이 바로 재생
+    var poster = document.createElement('button');
+    poster.type = 'button';
+    poster.className = 'poster';
+    poster.setAttribute('aria-label', meI + '의 영상편지 재생');
+    poster.innerHTML = '<img alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg">' +
+                       '<span class="play"><svg viewBox="0 0 20 22"><polygon points="0,0 20,11 0,22"/></svg></span>';
+    poster.addEventListener('click', function(){
+      frame.replaceChild(makePlayer('https://www.youtube.com/embed/' + ytId +
+        '?autoplay=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&fs=0&disablekb=1'), poster);
+    });
+    frame.appendChild(poster);
+  } else if (BOOT.video) {
+    var f = makePlayer(BOOT.video);
     frame.appendChild(f);
   } else {
     frame.innerHTML = '<div class="ph"><svg class="mini"><use href="#tree"/></svg><span>영상 편지 준비 중</span></div>';
