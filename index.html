@@ -153,28 +153,29 @@
 
     /* ── 첫 화면: 눈 내린 창가 ── */
     body{background:var(--paper)}
-    .hero{position:relative; height:100vh; height:100svh; min-height:600px; background:var(--night); overflow:hidden; color:var(--cream)}
-    .hero-photo{position:absolute; inset:0; margin:0 auto; width:100%; height:100%; max-width:calc(100svh * .92); object-fit:cover; object-position:50% 42%; display:block}
-    .snowfall{position:absolute; inset:0; pointer-events:none}
-    .hero-top{position:absolute; left:0; right:0; top:calc(env(safe-area-inset-top) + 5.5svh); text-align:center; padding:0 var(--space-3)}
+    .hero{position:relative; height:100vh; height:100svh; min-height:620px; background:var(--night); overflow:hidden; color:var(--cream);
+      display:flex; flex-direction:column; align-items:center}
+    .snowfall{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2}
+    .hero-top{position:relative; z-index:3; text-align:center; padding:calc(env(safe-area-inset-top) + 4.5svh) var(--space-3) 3svh}
     .hero-top .eyebrow{color:var(--cream-muted); letter-spacing:.3em; font-size:11px}
-    .hero-greet{font-family:var(--script); font-weight:400; font-size:clamp(54px, 15.5vw, 92px); line-height:1; margin:10px 0 6px; color:var(--cream)}
-    .hero-title{font-family:var(--serif); font-weight:400; font-size:clamp(18px, 4.9vw, 24px); margin:0; color:var(--cream); word-break:keep-all}
-    .hero-top,.hero-greet,.hero-title,.card3d,.hero-hint{text-shadow:0 1px 0 rgba(0,0,0,.35)}
-
-    .hero-bottom{position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 4.5svh); display:flex; flex-direction:column; align-items:center; gap:14px}
-    .card3d{appearance:none; border:0; padding:0; background:none; cursor:pointer; perspective:900px; -webkit-tap-highlight-color:transparent}
+    .hero-greet{font-family:var(--script); font-weight:400; font-size:clamp(54px, 15vw, 88px); line-height:1; margin:10px 0 8px; color:var(--cream)}
+    .hero-title{font-family:var(--serif); font-weight:400; font-size:clamp(18px, 4.9vw, 23px); margin:0; color:var(--cream); word-break:keep-all}
+    .hero-frame{position:relative; z-index:1; flex:1 1 auto; min-height:0; width:min(100%, 64svh); margin:0 auto}
+    .hero-photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 55%; display:block}
+    .hero-bottom{position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; gap:14px;
+      margin-top:-112px; padding-bottom:calc(env(safe-area-inset-bottom) + 3.5svh)}
+    .card3d{appearance:none; border:0; padding:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
     .card3d .face{position:relative; display:block; width:124px; height:166px; background:var(--cream); color:var(--ink);
       transform:rotate(-4deg); box-shadow:5px 6px 0 #050607; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s}
     .card3d .face::before{content:""; position:absolute; inset:8px; border:1.5px dotted #a9a395}
-    .card3d .face::after{content:""; position:absolute; inset:-9px; border:1.5px dashed var(--cream); opacity:.0; animation:halo 2.2s ease-in-out 1.6s infinite}
+    .card3d .face::after{content:""; position:absolute; inset:-9px; border:1.5px dashed var(--cream); opacity:0; animation:halo 2.2s ease-in-out 1.6s infinite}
     .card3d:hover .face,.card3d:focus-visible .face{transform:rotate(-2deg) translateY(-2px); box-shadow:6px 8px 0 #050607}
     .card3d:active .face{transform:rotate(-2deg) translateY(1px); box-shadow:3px 4px 0 #050607}
     .card3d.lift .face{transform:rotate(0) translateY(-14px) scale(1.06)}
     .card3d:focus-visible{outline:none} .card3d:focus-visible .face{outline:2px solid var(--cream); outline-offset:6px}
     @keyframes halo{0%,100%{opacity:0} 50%{opacity:.75}}
     .card3d .tree{position:absolute; left:50%; top:26px; width:22px; height:30px; margin-left:-11px; --mini-t:var(--pine)}
-    .card3d .for{position:absolute; left:0; right:0; top:68px; font-family:var(--script); font-size:27px; line-height:1; text-shadow:none}
+    .card3d .for{position:absolute; left:0; right:0; top:68px; font-family:var(--script); font-size:27px; line-height:1}
     .card3d .seal{position:absolute; left:50%; bottom:24px; width:16px; height:16px; margin-left:-8px; border-radius:var(--radius-pill); background:var(--berry)}
     .hero-hint{font-family:var(--sans); font-size:14px; letter-spacing:.06em; color:var(--cream); margin:0}
 
@@ -232,13 +233,16 @@
 </svg>
 
 <header class="hero">
-  <img class="hero-photo enter" src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=1470"
-       alt="커튼이 드리운 창 너머로 눈 쌓인 나뭇가지가 보이는 저녁" fetchpriority="high">
+
   <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
   <div class="hero-top">
     <div class="eyebrow enter d1">SEASON 2026–27</div>
     <h1 class="hero-greet enter d2">Season's Greetings</h1>
     <p class="hero-title enter d3">연말 잘 보내고 계신가요!</p>
+  </div>
+  <div class="hero-frame">
+  <img class="hero-photo enter" src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=1470"
+       alt="커튼이 드리운 창 너머로 눈 쌓인 나뭇가지가 보이는 저녁" fetchpriority="high">
   </div>
   <div class="hero-bottom enter d4">
     <button type="button" class="card3d" id="card" aria-label="카드 열기">
