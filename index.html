@@ -34,8 +34,8 @@
       --night:#121417; --night-2:#1b1e21; --cream:#f5efe3; --cream-muted:#c9c2b4;
 
       --script:"Great Vibes","Gowun Batang",cursive;
-      --display:"Young Serif","Gowun Batang",Georgia,serif;
-      --serif:"Gowun Batang","Young Serif",Georgia,serif;
+      --display:"Gowun Batang",Georgia,serif;
+      --serif:"Gowun Batang",Georgia,serif;
       --sans:"Gowun Batang","Apple SD Gothic Neo",system-ui,sans-serif;
 
       --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:40px; --space-6:64px;
@@ -232,6 +232,25 @@
     footer .credits{margin-top:var(--space-2); font-size:12px; line-height:1.6; color:var(--ink-muted)}
     footer .credits a{color:inherit; text-underline-offset:3px}
 
+    /* ── 글씨: 역할별로 크기·굵기·줄간격을 나눔 ── */
+    h1,h2,.hero-title,.headline{text-wrap:balance}
+    p,.hint,.note{text-wrap:pretty}
+    .hero-greet{margin-top:0}
+    .hero-title{font-size:clamp(18px, 5vw, 22px); letter-spacing:.01em; line-height:1.5}
+    .hero-hint{font-family:var(--serif); font-size:14px; letter-spacing:.02em; color:var(--cream-muted)}
+    .letter-lead{font-size:clamp(20px, 5.4vw, 23px); line-height:1.75; letter-spacing:-.005em; max-width:30em}
+    .card .headline{font-family:var(--serif); font-weight:700; font-size:22px; line-height:1.4; letter-spacing:-.01em}
+    .note{font-size:14px; line-height:1.6}
+    label.label{font-family:var(--serif); font-weight:700; font-size:15px; line-height:1.4; letter-spacing:0}
+    label .opt{font-weight:400; font-size:13px; color:var(--ink-muted)}
+    input,textarea{font-size:17px; line-height:1.5}
+    .hint{font-size:14px; line-height:1.55}
+    .btn,.replay,.skip{font-family:var(--serif); font-weight:700; letter-spacing:0}
+    details.en-edit summary{font-size:14px; font-weight:700}
+    #picked{font-size:15px} #picked .zip{font-family:var(--serif); font-weight:700; letter-spacing:.04em}
+    .stage-cap{font-size:14px}
+    footer .caption{font-size:13px}
+
     @media (prefers-reduced-motion: reduce){
       .enter,.hero-photo.enter{animation:none; opacity:1; transform:none}
       .card3d .face::after{animation:none} .snowfall{display:none}
@@ -255,7 +274,6 @@
 
   <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
   <div class="hero-top">
-    <div class="eyebrow enter d1">SEASON 2026–27</div>
     <h1 class="hero-greet enter d2">Season's Greetings</h1>
     <p class="hero-title enter d3">연말 잘 보내고 계신가요!</p>
   </div>
@@ -288,7 +306,6 @@
   <main class="card">
     <form id="form" novalidate>
       <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <div class="eyebrow">Address</div>
       <h2 class="headline">받으실 주소를 알려 주세요</h2>
       <p class="note caption" id="privacy"></p>
 
