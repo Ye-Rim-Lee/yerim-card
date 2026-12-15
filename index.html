@@ -30,6 +30,7 @@
       --sky:#7cc4b8; --sky-pale:#cfe7e0;
       --tinsel:#a9afb3; --rule:#d6cbb9; --border-strong:#7d7a6e; --focus:var(--berry);
       --shadow-offset:4px 4px 0 #1f3d2a;
+      --ease-out:cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1); --ease-drawer:cubic-bezier(0.32, 0.72, 0, 1);
       --night:#121417; --night-2:#1b1e21; --cream:#f5efe3; --cream-muted:#c9c2b4;
 
       --script:"Great Vibes","Gowun Batang",cursive;
@@ -166,12 +167,13 @@
       margin-top:-112px; padding-bottom:calc(env(safe-area-inset-bottom) + 3.5svh)}
     .card3d{appearance:none; border:0; padding:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
     .card3d .face{position:relative; display:block; width:124px; height:166px; background:var(--cream); color:var(--ink);
-      transform:rotate(-4deg); box-shadow:5px 6px 0 #050607; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s}
+      transform:rotate(-4deg); box-shadow:5px 6px 0 #050607; transition:transform 160ms var(--ease-out)}
     .card3d .face::before{content:""; position:absolute; inset:8px; border:1.5px dotted #a9a395}
     .card3d .face::after{content:""; position:absolute; inset:-9px; border:1.5px dashed var(--cream); opacity:0; animation:halo 2.2s ease-in-out 1.6s infinite}
-    .card3d:hover .face,.card3d:focus-visible .face{transform:rotate(-2deg) translateY(-2px); box-shadow:6px 8px 0 #050607}
-    .card3d:active .face{transform:rotate(-2deg) translateY(1px); box-shadow:3px 4px 0 #050607}
-    .card3d.lift .face{transform:rotate(0) translateY(-14px) scale(1.06)}
+    @media (hover: hover) and (pointer: fine){ .card3d:hover .face{transform:rotate(-2.5deg) translateY(-2px)} }
+    .card3d:focus-visible .face{transform:rotate(-2.5deg) translateY(-2px)}
+    .card3d:active .face{transform:rotate(-4deg) scale(.97); transition-duration:100ms}
+    .card3d.lift .face{transform:rotate(0) translateY(-12px) scale(1.04); transition:transform 260ms var(--ease-out)}
     .card3d:focus-visible{outline:none} .card3d:focus-visible .face{outline:2px solid var(--cream); outline-offset:6px}
     @keyframes halo{0%,100%{opacity:0} 50%{opacity:.75}}
     .card3d .tree{position:absolute; left:50%; top:26px; width:22px; height:30px; margin-left:-11px; --mini-t:var(--pine)}
@@ -180,16 +182,19 @@
     .hero-hint{font-family:var(--sans); font-size:14px; letter-spacing:.06em; color:var(--cream); margin:0}
 
     /* 첫 화면 등장: 한 번만 */
-    .enter{opacity:0; transform:translateY(14px); animation:enter .9s cubic-bezier(.2,.8,.2,1) forwards}
-    .enter.d1{animation-delay:.15s} .enter.d2{animation-delay:.35s} .enter.d3{animation-delay:.6s} .enter.d4{animation-delay:.9s}
-    .hero-photo.enter{transform:scale(1.04); animation:enterPhoto 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+    .enter{opacity:0; transform:translateY(10px); animation:enter 600ms var(--ease-out) forwards}
+    .enter.d1{animation-delay:80ms} .enter.d2{animation-delay:140ms} .enter.d3{animation-delay:230ms} .enter.d4{animation-delay:320ms}
+    .hero-photo.enter{transform:scale(1.03); animation:enterPhoto 1100ms var(--ease-out) forwards}
     @keyframes enter{to{opacity:1; transform:none}}
     @keyframes enterPhoto{to{opacity:1; transform:none}}
 
     /* ── 영상: 촛불 아래 ── */
-    .stage{position:fixed; inset:0; z-index:20; background:#050505; opacity:0; visibility:hidden; transition:opacity .5s ease, visibility 0s linear .5s; overflow:hidden}
-    .stage.open{opacity:1; visibility:visible; transition:opacity .5s ease}
+    .stage{position:fixed; inset:0; z-index:20; background:#050505; opacity:0; visibility:hidden; overflow:hidden;
+      transition:opacity 200ms var(--ease-out), visibility 0s linear 200ms}
+    .stage.open{opacity:1; visibility:visible; transition:opacity 320ms var(--ease-out), visibility 0s}
     .stage-photo{position:absolute; left:0; right:0; bottom:0; height:52%; width:100%; object-fit:cover; object-position:58% 40%}
+    .stage-inner{transform:translateY(16px) scale(.97); transition:transform 200ms var(--ease-out)}
+    .stage.open .stage-inner{transform:none; transition:transform 420ms var(--ease-drawer)}
     .stage-inner{position:relative; z-index:1; width:min(100% - 32px, 760px); margin:calc(env(safe-area-inset-top) + 9svh) auto 0; text-align:center}
     @media (min-aspect-ratio: 1/1){ .stage-photo{height:100%; object-position:70% 50%} .stage-inner{margin-top:8svh; width:min(100% - 64px, 64svh * 1.6)} }
     .screen{background:#000; margin:0 auto; box-shadow:0 0 0 1px rgba(245,239,227,.18)}
@@ -198,27 +203,41 @@
     .screen.h>#player,.screen.h iframe{aspect-ratio:16/9} .screen.v>#player,.screen.v iframe{aspect-ratio:9/16}
     .stage-cap{font-family:var(--serif); font-size:13px; color:var(--cream-muted); margin:var(--space-3) 0 var(--space-2)}
     .skip{appearance:none; background:none; border:0; cursor:pointer; font-family:var(--sans); font-size:15px; letter-spacing:.02em;
-      color:var(--cream); padding:12px var(--space-3); min-height:44px; background-image:linear-gradient(currentColor,currentColor);
-      background-size:100% 1px; background-repeat:no-repeat; background-position:50% calc(100% - 10px); transition:background-size .25s}
-    .skip:hover{background-size:0 1px}
-    .skip.loud{background:var(--cream); color:var(--ink); border-radius:var(--radius-sm); background-image:none}
+      color:var(--cream); padding:12px var(--space-3); min-height:44px; position:relative; transition:transform 160ms var(--ease-out)}
+    .skip::after{content:""; position:absolute; left:var(--space-3); right:var(--space-3); bottom:10px; height:1px; background:currentColor;
+      transform-origin:left center; transition:transform 200ms var(--ease-out)}
+    @media (hover: hover) and (pointer: fine){ .skip:hover::after{transform:scaleX(0); transform-origin:right center} }
+    .skip:active{transform:scale(.97); transition-duration:100ms}
+    .skip.loud::after{display:none}
+    .skip.loud{background:var(--cream); color:var(--ink); border-radius:var(--radius-sm)}
 
     /* ── 편지와 주소 ── */
-    .letter{padding:var(--space-6) 0 var(--space-5)}
+    .letter{padding:var(--space-6) 0 var(--space-5); opacity:0; transform:translateY(16px);
+      transition:opacity 360ms var(--ease-out), transform 480ms var(--ease-out)}
+    .letter.in{opacity:1; transform:none}
+    .done.in{animation:doneIn 320ms var(--ease-out)}
+    @keyframes doneIn{from{opacity:0; transform:translateY(8px)}}
     .letter-photo{display:block; width:100%; aspect-ratio:4/3; object-fit:cover; margin:0 0 var(--space-5); background:var(--night-2)}
     .letter-lead{font-family:var(--serif); font-size:clamp(21px, 5.6vw, 26px); line-height:1.65; margin:0 0 var(--space-3); word-break:keep-all; letter-spacing:-.01em}
     .replay{appearance:none; background:none; border:1px solid var(--border-strong); border-radius:var(--radius-sm); cursor:pointer; min-height:44px;
-      font-family:var(--sans); font-size:14px; color:var(--pine); padding:0 16px; margin:0 0 var(--space-5); transition:transform .15s, background .15s}
-    .replay:hover{background:var(--card); transform:translateY(-1px)} .replay:active{transform:translateY(1px)}
-    .btn{transition:transform .15s, box-shadow .15s}
-    .btn-pine:hover{transform:translateY(-1px)} .btn-pine:active{transform:translateY(1px)}
-    .btn-primary:hover{transform:translateY(-1px)}
+      font-family:var(--sans); font-size:14px; color:var(--pine); padding:0 16px; margin:0 0 var(--space-5);
+      transition:transform 160ms var(--ease-out), background-color 150ms ease}
+    .btn{transition:transform 160ms var(--ease-out), background-color 150ms ease}
+    @media (hover: hover) and (pointer: fine){
+      .replay:hover{background-color:var(--card)}
+      .btn-pine:hover,.replay:hover{transform:translateY(-1px)}
+    }
+    .replay:active,.btn-pine:active{transform:scale(.97); transition-duration:100ms}
+    .btn-primary:active{transition-duration:100ms}
     footer .credits{margin-top:var(--space-2); font-size:12px; line-height:1.6; color:var(--ink-muted)}
     footer .credits a{color:inherit; text-underline-offset:3px}
 
     @media (prefers-reduced-motion: reduce){
       .enter,.hero-photo.enter{animation:none; opacity:1; transform:none}
-      .card3d .face::after{animation:none} .snowfall{display:none} .stage{transition:none}
+      .card3d .face::after{animation:none} .snowfall{display:none}
+      .stage-inner,.stage.open .stage-inner,.letter{transform:none}
+      .card3d .face,.card3d.lift .face,.card3d:active .face{transition:none}
+      .done.in{animation:none}
     }
 
   </style>
@@ -466,6 +485,7 @@
     $('hint').textContent = '아래로 내려 주소를 남겨 주세요 ↓';
     var letter = $('letter');
     letter.hidden = false;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ letter.classList.add('in'); }); });
     setTimeout(function(){ letter.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
   }
   card.addEventListener('click', openStage);
@@ -621,7 +641,7 @@
     }).then(function(res){
       if (!res.ok) throw new Error('HTTP ' + res.status);
       $('form').style.display = 'none';
-      $('done').style.display = 'block';
+      $('done').style.display = 'block'; $('done').classList.add('in');
       $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }).catch(function(){
       btn.disabled = false; btn.textContent = '주소 보내기';
