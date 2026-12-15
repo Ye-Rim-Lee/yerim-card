@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>연말 카드 보내드릴게요</title>
+  <meta name="description" content="주소를 남겨 주시면 미국에서 직접 만든 2027 타로 카드를 보내 드려요.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ye-rim-lee.github.io/yerim-card/">
+  <meta property="og:title" content="연말 카드 보내드릴게요">
+  <meta property="og:description" content="주소를 남겨 주시면 미국에서 직접 만든 2027 타로 카드를 보내 드려요.">
+  <meta property="og:image" content="https://ye-rim-lee.github.io/yerim-card/og.png?v=1">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="눈 내린 솔숲 위 Season's Greetings 인사">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#7cc4b8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Young+Serif&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+  <style>
+    /* ── Pine & Paper 디자인 시스템 토큰 ── */
+    :root{
+      --paper:#f3ecdc; --paper-deep:#e8dfc8; --card:#faf6ec;
+      --ink:#2a2a26; --ink-muted:#5c5a50;
+      --pine:#2f5d3e; --pine-deep:#1f3d2a; --sage:#8fae8c;
+      --berry:#be241c; --on-berry:#faf6ec; --on-pine:#f3ecdc;
+      --sky:#7cc4b8; --sky-pale:#cfe7e0;
+      --tinsel:#a9afb3; --rule:#cfc4a8; --border-strong:#7a7563; --focus:var(--berry);
+      --shadow-offset:4px 4px 0 #1f3d2a;
+
+      --script:"Great Vibes","Gowun Batang",cursive;
+      --display:"Young Serif","Gowun Batang",Georgia,serif;
+      --serif:"Gowun Batang","Young Serif",Georgia,serif;
+      --sans:"Gowun Batang","Apple SD Gothic Neo",system-ui,sans-serif;
+
+      --space-1:4px; --space-2:8px; --space-3:16px; --space-4:24px; --space-5:40px; --space-6:64px;
+      --radius-sm:3px; --radius-pill:999px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --paper:#17221c; --paper-deep:#1f2d25; --card:#22322a;
+        --ink:#f1ead8; --ink-muted:#b9b6a6;
+        --pine:#7fb08a; --pine-deep:#0f1913; --sage:#4c7656;
+        --berry:#f47366; --on-berry:#17221c; --on-pine:#17221c;
+        --sky:#2e6b66; --sky-pale:#20403d;
+        --tinsel:#8a9196; --rule:#34463b; --border-strong:#6f8577;
+        --shadow-offset:4px 4px 0 #0b120e;
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:16px; line-height:1.7;
+      -webkit-font-smoothing:antialiased}
+    .wrap{max-width:560px; margin:0 auto; padding:0 var(--space-3)}
+
+    /* 타입 스타일 */
+    .eyebrow{font-family:var(--sans); font-size:12px; line-height:16px; letter-spacing:.16em; text-transform:uppercase}
+    .greeting-xl{font-family:var(--script); font-size:clamp(58px,16vw,84px); line-height:1.05; font-weight:400; margin:0}
+    .display{font-family:var(--display); font-size:clamp(32px,8.6vw,56px); line-height:1.15; letter-spacing:-.01em; font-weight:400; margin:0; word-break:keep-all}
+    .headline{font-family:var(--display); font-size:clamp(26px,7vw,34px); line-height:1.15; font-weight:400; margin:0}
+    .title{font-family:var(--display); font-size:22px; line-height:1.3; font-weight:400; margin:0}
+    .body-lg{font-size:18px; line-height:1.7}
+    .caption{font-size:13px; line-height:1.5; color:var(--ink-muted)}
+    .label{font-family:var(--sans); font-size:15px; line-height:22px; letter-spacing:.02em}
+
+    /* 하늘 띠 + 숲 히어로 */
+    .sky-band{background:var(--sky); color:var(--ink); text-align:center; padding-top:var(--space-5); overflow:hidden}
+    .sky-band .eyebrow{margin-bottom:var(--space-3)}
+    .forest{display:block; width:100%; height:150px; margin-top:var(--space-4)}
+    .forest .t-dark{fill:var(--pine-deep)} .forest .t-mid{fill:var(--pine)} .forest .t-light{fill:var(--sage)}
+    .forest .trunk,.forest .roof{fill:var(--berry)} .forest .wall,.forest .snow{fill:var(--paper)}
+    .forest .door{fill:var(--pine-deep)} .forest .flake{fill:var(--paper)}
+    .forest .tinsel{fill:none; stroke:var(--tinsel); stroke-width:2; stroke-dasharray:2 4; stroke-linecap:round}
+
+    .intro{padding:var(--space-5) 0 var(--space-4)}
+    .intro .display{text-align:center; margin-bottom:var(--space-4)}
+    .intro p{margin:0 0 var(--space-3); word-break:keep-all}
+
+    /* 영상 — 각진 액자 */
+    .video{margin:0 auto var(--space-6); background:var(--card); border:1px solid var(--rule); padding:var(--space-2)}
+    .video.h{width:100%} .video.v{width:min(100%, 300px, 40vh)}
+    .video .frame{background:var(--pine-deep)}
+    .video.h .frame{aspect-ratio:16/9} .video.v .frame{aspect-ratio:9/16}
+    .video iframe{width:100%; height:100%; border:0; display:block}
+    .video .ph{height:100%; display:grid; place-content:center; justify-items:center; gap:var(--space-2); color:var(--on-pine); font-size:15px}
+    .video .ph svg{width:36px; height:48px}
+    .video .caption{text-align:center; margin-top:var(--space-2)}
+
+    /* 폼 카드 */
+    .card{background:var(--card); border:1px solid var(--rule); box-shadow:var(--shadow-offset); padding:var(--space-4); margin-bottom:var(--space-6)}
+    .card .eyebrow{color:var(--pine); margin-bottom:var(--space-2)}
+    .card .headline{margin-bottom:var(--space-2)}
+    .note{margin:0 0 var(--space-4)}
+
+    .field{margin-bottom:var(--space-4)}
+    label{display:block; margin-bottom:var(--space-2)}
+    label .opt{color:var(--ink-muted); margin-left:var(--space-1); font-size:13px}
+    input,textarea{width:100%; font-family:var(--serif); font-size:16px; color:var(--ink); background:var(--card);
+      border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:12px 13px; outline:none}
+    input::placeholder,textarea::placeholder{color:var(--ink-muted); opacity:.75}
+    input[readonly]{background:var(--paper)}
+    textarea{min-height:96px; resize:vertical}
+    :focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+    .hint{font-size:13px; line-height:1.5; color:var(--ink-muted); margin-top:var(--space-2); word-break:keep-all}
+    .row{display:flex; gap:var(--space-2)} .row input{flex:1; min-width:0}
+
+    .btn{appearance:none; cursor:pointer; font-family:var(--sans); font-size:15px; line-height:22px; letter-spacing:.02em;
+      border-radius:var(--radius-sm); padding:11px var(--space-3); white-space:nowrap}
+    .btn-pine{background:var(--pine); color:var(--on-pine); border:1px solid var(--pine)}
+    .btn-primary{width:100%; background:var(--berry); color:var(--on-berry); border:1px solid var(--berry);
+      box-shadow:var(--shadow-offset); padding:14px var(--space-3); font-size:17px; margin-top:var(--space-2)}
+    .btn-primary:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--pine-deep)}
+    .btn[disabled]{opacity:.6; cursor:default}
+
+    #pcWrap{display:none; position:relative; height:470px; border:1px solid var(--border-strong); margin-top:var(--space-2); overflow:hidden}
+    #pcClose{position:absolute; top:6px; right:6px; z-index:2; width:32px; height:32px; padding:0; background:var(--card);
+      color:var(--ink); border:1px solid var(--border-strong); border-radius:var(--radius-sm); font-family:var(--sans); font-size:18px; cursor:pointer}
+
+    #picked{display:none; margin-top:var(--space-2); background:var(--sky-pale); color:var(--ink); padding:12px 14px; font-size:15px; line-height:1.6}
+    #picked .zip{font-family:var(--sans); letter-spacing:.06em; margin-right:var(--space-2)}
+    #picked .en{font-size:13px; margin-top:var(--space-1)}
+
+    details.en-edit{margin-top:var(--space-2)}
+    details.en-edit summary{color:var(--pine); cursor:pointer}
+    details.en-edit .field{margin:var(--space-2) 0 0}
+
+    /* 봉투 미리보기 */
+    .envelope{position:relative; margin:var(--space-4) 0 var(--space-4); background:#fff; border:1px solid #e7dcc4; border-radius:6px;
+      padding:20px 18px 18px; min-height:150px;
+      background-image:repeating-linear-gradient(135deg,#c2453d 0 10px,#fff 10px 20px,#2f5fa7 20px 30px,#fff 30px 40px);
+      background-size:100% 6px; background-repeat:no-repeat; background-position:top}
+    .envelope .tag{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; font-size:11px; letter-spacing:.18em; color:#7b7486; font-weight:600}
+    .envelope .stamp{position:absolute; right:14px; top:16px; width:44px; height:52px; border:2px dashed #d9b46a; border-radius:4px;
+      display:grid; place-items:center; font-size:20px; background:#fffaf0}
+    .envelope pre{margin:26px 0 0 30%; font-family:"Courier New",ui-monospace,monospace; font-size:13.5px; line-height:1.55;
+      white-space:pre-wrap; word-break:break-word; color:#1d1b22}
+    .envelope pre.empty{color:#b8b0bd}
+    @media (max-width:440px){ .envelope pre{margin-left:2%; font-size:12.5px} .envelope{padding-top:16px} }
+
+    .err{display:none; color:var(--berry); margin:0 0 var(--space-2); font-family:var(--sans); font-size:15px}
+
+    .done{display:none; text-align:center; padding:var(--space-3) 0}
+    .done svg{width:48px; height:64px; margin-bottom:var(--space-3)}
+    .done .headline{margin-bottom:var(--space-3)}
+    .done p{margin:0; word-break:keep-all}
+
+    footer{background:var(--paper-deep); text-align:center; padding:var(--space-5) var(--space-3)}
+    footer p{margin:0}
+
+    /* 아이콘용 작은 소나무 */
+    .mini{--mini-t:var(--pine)}
+    .video .ph .mini{--mini-t:var(--sage)}
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tree" viewBox="0 0 30 40">
+    <g style="fill:var(--mini-t)"><polygon points="15,0 4,14 26,14"/><polygon points="15,7 1,24 29,24"/><polygon points="15,15 0,34 30,34"/></g>
+    <rect style="fill:var(--berry)" x="12" y="34" width="6" height="6"/>
+  </symbol>
+</svg>
+
+<header class="sky-band">
+  <div class="eyebrow">Season 2026–27</div>
+  <p class="greeting-xl">Season's Greetings</p>
+  <svg class="forest" viewBox="0 0 420 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect class="trunk" x="-8.4" y="120.2" width="4.8" height="7.8"/><polygon class="t-light" points="-6.0,93.1 -26.1,120.2 14.1,120.2"/><polygon class="t-light" points="-6.0,74.3 -21.6,101.5 9.6,101.5"/><polygon class="t-light" points="-6.0,55.5 -17.2,82.7 5.2,82.7"/><rect class="trunk" x="8.7" y="119.1" width="5.5" height="8.9"/><polygon class="t-light" points="11.5,87.8 -11.6,119.1 34.6,119.1"/><polygon class="t-light" points="11.5,66.1 -6.5,97.4 29.5,97.4"/><polygon class="t-light" points="11.5,44.5 -1.4,75.8 24.4,75.8"/><rect class="trunk" x="25.6" y="119.5" width="5.3" height="8.5"/><polygon class="t-light" points="28.2,89.6 6.2,119.5 50.3,119.5"/><polygon class="t-light" points="28.2,69.0 11.0,98.9 45.4,98.9"/><polygon class="t-light" points="28.2,48.4 15.9,78.2 40.6,78.2"/><rect class="trunk" x="45.8" y="121.2" width="4.2" height="6.8"/><polygon class="t-light" points="47.9,97.4 30.3,121.2 65.5,121.2"/><polygon class="t-light" points="47.9,80.9 34.2,104.7 61.6,104.7"/><polygon class="t-light" points="47.9,64.5 38.0,88.3 57.7,88.3"/><rect class="trunk" x="66.9" y="121.3" width="4.2" height="6.7"/><polygon class="t-light" points="69.0,97.7 51.6,121.3 86.4,121.3"/><polygon class="t-light" points="69.0,81.4 55.4,105.0 82.5,105.0"/><polygon class="t-light" points="69.0,65.1 59.2,88.7 78.7,88.7"/><rect class="trunk" x="87.2" y="121.1" width="4.2" height="6.9"/><polygon class="t-light" points="89.3,97.2 71.6,121.1 107.0,121.1"/><polygon class="t-light" points="89.3,80.6 75.5,104.6 103.1,104.6"/><polygon class="t-light" points="89.3,64.1 79.4,88.0 99.2,88.0"/><rect class="trunk" x="103.7" y="119.9" width="5.0" height="8.1"/><polygon class="t-light" points="106.2,91.4 85.2,119.9 127.2,119.9"/><polygon class="t-light" points="106.2,71.8 89.8,100.2 122.6,100.2"/><polygon class="t-light" points="106.2,52.1 94.4,80.6 118.0,80.6"/><rect class="trunk" x="128.3" y="121.0" width="4.4" height="7.0"/><polygon class="t-light" points="130.5,96.3 112.3,121.0 148.7,121.0"/><polygon class="t-light" points="130.5,79.3 116.3,103.9 144.7,103.9"/><polygon class="t-light" points="130.5,62.2 120.3,86.9 140.7,86.9"/><rect class="trunk" x="146.0" y="119.1" width="5.5" height="8.9"/><polygon class="t-light" points="148.7,88.1 125.8,119.1 171.6,119.1"/><polygon class="t-light" points="148.7,66.7 130.9,97.7 166.6,97.7"/><polygon class="t-light" points="148.7,45.3 135.9,76.3 161.5,76.3"/><rect class="trunk" x="171.5" y="119.3" width="5.4" height="8.7"/><polygon class="t-light" points="174.2,89.0 151.8,119.3 196.6,119.3"/><polygon class="t-light" points="174.2,68.0 156.7,98.4 191.7,98.4"/><polygon class="t-light" points="174.2,47.0 161.6,77.4 186.7,77.4"/><rect class="trunk" x="191.0" y="117.9" width="6.3" height="10.1"/><polygon class="t-light" points="194.2,82.5 168.0,117.9 220.3,117.9"/><polygon class="t-light" points="194.2,58.0 173.8,93.4 214.5,93.4"/><polygon class="t-light" points="194.2,33.6 179.5,69.0 208.8,69.0"/><rect class="trunk" x="207.6" y="118.3" width="6.0" height="9.7"/><polygon class="t-light" points="210.6,84.4 185.6,118.3 235.7,118.3"/><polygon class="t-light" points="210.6,61.0 191.1,94.9 230.1,94.9"/><polygon class="t-light" points="210.6,37.6 196.6,71.5 224.6,71.5"/><rect class="trunk" x="227.3" y="120.9" width="4.4" height="7.1"/><polygon class="t-light" points="229.5,96.0 211.1,120.9 247.9,120.9"/><polygon class="t-light" points="229.5,78.8 215.2,103.7 243.9,103.7"/><polygon class="t-light" points="229.5,61.6 219.2,86.5 239.8,86.5"/><rect class="trunk" x="244.3" y="120.3" width="4.8" height="7.7"/><polygon class="t-light" points="246.7,93.3 226.8,120.3 266.6,120.3"/><polygon class="t-light" points="246.7,74.7 231.2,101.7 262.2,101.7"/><polygon class="t-light" points="246.7,56.0 235.5,83.0 257.8,83.0"/><rect class="trunk" x="268.6" y="120.7" width="4.5" height="7.3"/><polygon class="t-light" points="270.9,95.4 252.1,120.7 289.6,120.7"/><polygon class="t-light" points="270.9,77.8 256.2,103.2 285.5,103.2"/><polygon class="t-light" points="270.9,60.3 260.4,85.7 281.3,85.7"/><rect class="trunk" x="289.9" y="119.1" width="5.5" height="8.9"/><polygon class="t-light" points="292.7,87.9 269.7,119.1 315.7,119.1"/><polygon class="t-light" points="292.7,66.4 274.7,97.6 310.6,97.6"/><polygon class="t-light" points="292.7,44.9 279.8,76.1 305.5,76.1"/><rect class="trunk" x="309.7" y="119.4" width="5.3" height="8.6"/><polygon class="t-light" points="312.4,89.4 290.2,119.4 334.5,119.4"/><polygon class="t-light" points="312.4,68.7 295.1,98.7 329.7,98.7"/><polygon class="t-light" points="312.4,48.0 300.0,78.0 324.8,78.0"/><rect class="trunk" x="326.9" y="121.2" width="4.2" height="6.8"/><polygon class="t-light" points="329.0,97.3 311.4,121.2 346.6,121.2"/><polygon class="t-light" points="329.0,80.9 315.3,104.7 342.8,104.7"/><polygon class="t-light" points="329.0,64.4 319.2,88.2 338.9,88.2"/><rect class="trunk" x="344.3" y="119.0" width="5.6" height="9.0"/><polygon class="t-light" points="347.1,87.3 323.7,119.0 370.5,119.0"/><polygon class="t-light" points="347.1,65.4 328.8,97.1 365.3,97.1"/><polygon class="t-light" points="347.1,43.5 334.0,75.2 360.2,75.2"/><rect class="trunk" x="365.0" y="120.3" width="4.8" height="7.7"/><polygon class="t-light" points="367.4,93.2 347.4,120.3 387.3,120.3"/><polygon class="t-light" points="367.4,74.5 351.8,101.6 382.9,101.6"/><polygon class="t-light" points="367.4,55.8 356.2,82.9 378.5,82.9"/><rect class="trunk" x="386.7" y="119.8" width="5.1" height="8.2"/><polygon class="t-light" points="389.2,91.0 367.9,119.8 410.5,119.8"/><polygon class="t-light" points="389.2,71.1 372.6,99.9 405.8,99.9"/><polygon class="t-light" points="389.2,51.2 377.3,80.0 401.1,80.0"/><rect class="trunk" x="405.3" y="118.5" width="5.9" height="9.5"/><polygon class="t-light" points="408.2,85.4 383.8,118.5 432.6,118.5"/><polygon class="t-light" points="408.2,62.6 389.1,95.7 427.3,95.7"/><polygon class="t-light" points="408.2,39.7 394.5,72.8 421.9,72.8"/><rect class="snow" x="0" y="138" width="420" height="12"/><rect class="wall" x="300" y="110" width="40" height="30"/><rect class="trunk" x="328" y="88" width="6" height="14"/><polygon class="roof" points="294,110 320,90 346,110"/><polyline class="tinsel" points="294,110 320,90 346,110"/><rect class="door" x="315" y="123" width="10" height="17"/><rect class="trunk" x="-5.1" y="138.1" width="6.1" height="9.9"/><polygon class="t-dark" points="-2.0,103.6 -27.5,138.1 23.5,138.1"/><polygon class="t-dark" points="-2.0,79.8 -21.9,114.3 17.9,114.3"/><polygon class="t-dark" points="-2.0,55.9 -16.3,90.5 12.3,90.5"/><rect class="trunk" x="19.3" y="136.4" width="7.2" height="11.6"/><polygon class="t-mid" points="22.9,96.0 -6.9,136.4 52.7,136.4"/><polygon class="t-mid" points="22.9,68.1 -0.4,108.5 46.2,108.5"/><polygon class="t-mid" points="22.9,40.2 6.2,80.6 39.6,80.6"/><rect class="trunk" x="47.4" y="135.2" width="7.9" height="12.8"/><polygon class="t-dark" points="51.4,90.5 18.4,135.2 84.4,135.2"/><polygon class="t-dark" points="51.4,59.6 25.6,104.3 77.1,104.3"/><polygon class="t-dark" points="51.4,28.8 32.9,73.5 69.9,73.5"/><rect class="trunk" x="68.4" y="133.7" width="8.9" height="14.3"/><polygon class="t-mid" points="72.8,83.7 36.0,133.7 109.7,133.7"/><polygon class="t-mid" points="72.8,49.2 44.1,99.2 101.6,99.2"/><polygon class="t-mid" points="72.8,14.7 52.2,64.7 93.5,64.7"/><rect class="trunk" x="88.9" y="137.1" width="6.8" height="10.9"/><polygon class="t-dark" points="92.3,98.9 64.1,137.1 120.4,137.1"/><polygon class="t-dark" points="92.3,72.5 70.3,110.7 114.2,110.7"/><polygon class="t-dark" points="92.3,46.2 76.5,84.4 108.0,84.4"/><rect class="trunk" x="116.5" y="138.7" width="5.8" height="9.3"/><polygon class="t-mid" points="119.4,106.1 95.3,138.7 143.4,138.7"/><polygon class="t-mid" points="119.4,83.6 100.6,116.2 138.1,116.2"/><polygon class="t-mid" points="119.4,61.1 105.9,93.7 132.8,93.7"/><rect class="trunk" x="140.5" y="139.4" width="5.4" height="8.6"/><polygon class="t-dark" points="143.2,109.1 120.9,139.4 165.5,139.4"/><polygon class="t-dark" points="143.2,88.3 125.8,118.5 160.6,118.5"/><polygon class="t-dark" points="143.2,67.4 130.7,97.6 155.7,97.6"/><rect class="trunk" x="165.2" y="135.0" width="8.1" height="13.0"/><polygon class="t-mid" points="169.2,89.6 135.7,135.0 202.8,135.0"/><polygon class="t-mid" points="169.2,58.2 143.1,103.6 195.4,103.6"/><polygon class="t-mid" points="169.2,26.8 150.5,72.2 188.0,72.2"/><rect class="trunk" x="189.9" y="134.3" width="8.5" height="13.7"/><polygon class="t-dark" points="194.1,86.6 158.8,134.3 229.4,134.3"/><polygon class="t-dark" points="194.1,53.6 166.6,101.4 221.6,101.4"/><polygon class="t-dark" points="194.1,20.6 174.4,68.4 213.9,68.4"/><rect class="trunk" x="212.0" y="135.4" width="7.8" height="12.6"/><polygon class="t-mid" points="215.9,91.4 183.4,135.4 248.4,135.4"/><polygon class="t-mid" points="215.9,61.0 190.5,105.0 241.2,105.0"/><polygon class="t-mid" points="215.9,30.7 197.7,74.7 234.1,74.7"/><rect class="trunk" x="237.3" y="136.1" width="7.4" height="11.9"/><polygon class="t-dark" points="241.0,94.5 210.3,136.1 271.7,136.1"/><polygon class="t-dark" points="241.0,65.8 217.1,107.4 264.9,107.4"/><polygon class="t-dark" points="241.0,37.1 223.8,78.7 258.2,78.7"/><rect class="trunk" x="260.3" y="134.6" width="8.3" height="13.4"/><polygon class="t-mid" points="264.5,87.5 229.8,134.6 299.2,134.6"/><polygon class="t-mid" points="264.5,55.0 237.4,102.1 291.6,102.1"/><polygon class="t-mid" points="264.5,22.6 245.0,69.6 283.9,69.6"/><rect class="trunk" x="362.3" y="136.8" width="7.0" height="11.2"/><polygon class="t-dark" points="365.8,97.4 336.8,136.8 394.9,136.8"/><polygon class="t-dark" points="365.8,70.2 343.2,109.6 388.5,109.6"/><polygon class="t-dark" points="365.8,43.1 349.6,82.4 382.1,82.4"/><rect class="trunk" x="389.1" y="139.2" width="5.4" height="8.8"/><polygon class="t-mid" points="391.8,108.6 369.2,139.2 414.4,139.2"/><polygon class="t-mid" points="391.8,87.4 374.1,118.1 409.5,118.1"/><polygon class="t-mid" points="391.8,66.2 379.1,96.9 404.5,96.9"/><rect class="trunk" x="414.4" y="135.7" width="7.6" height="12.3"/><polygon class="t-dark" points="418.2,92.7 386.5,135.7 449.9,135.7"/><polygon class="t-dark" points="418.2,63.0 393.5,106.0 443.0,106.0"/><polygon class="t-dark" points="418.2,33.4 400.4,76.4 436.0,76.4"/><circle class="flake" cx="345" cy="37" r="1.6"/><circle class="flake" cx="373" cy="44" r="1.6"/><circle class="flake" cx="149" cy="75" r="1.6"/><circle class="flake" cx="25" cy="93" r="1.2"/><circle class="flake" cx="310" cy="50" r="1.6"/><circle class="flake" cx="34" cy="56" r="2"/><circle class="flake" cx="117" cy="20" r="1.6"/><circle class="flake" cx="363" cy="36" r="1.6"/><circle class="flake" cx="414" cy="83" r="1.6"/><circle class="flake" cx="402" cy="22" r="1.2"/><circle class="flake" cx="64" cy="80" r="1.2"/><circle class="flake" cx="204" cy="72" r="1.6"/><circle class="flake" cx="118" cy="21" r="2"/><circle class="flake" cx="155" cy="70" r="1.2"/><circle class="flake" cx="290" cy="64" r="2"/><circle class="flake" cx="275" cy="90" r="1.6"/><circle class="flake" cx="378" cy="94" r="2"/><circle class="flake" cx="335" cy="50" r="1.6"/><circle class="flake" cx="166" cy="60" r="1.6"/><circle class="flake" cx="26" cy="12" r="1.2"/><circle class="flake" cx="185" cy="17" r="2"/><circle class="flake" cx="22" cy="4" r="1.2"/><circle class="flake" cx="225" cy="114" r="2"/><circle class="flake" cx="11" cy="105" r="2"/><circle class="flake" cx="158" cy="78" r="1.6"/><circle class="flake" cx="253" cy="59" r="1.2"/><circle class="flake" cx="357" cy="119" r="1.6"/><circle class="flake" cx="202" cy="40" r="1.2"/><circle class="flake" cx="43" cy="44" r="1.6"/><circle class="flake" cx="201" cy="84" r="2"/><circle class="flake" cx="10" cy="114" r="2"/><circle class="flake" cx="152" cy="84" r="1.2"/><circle class="flake" cx="318" cy="39" r="2"/><circle class="flake" cx="363" cy="85" r="1.6"/></svg>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <h1 class="display" id="title">연말 잘 보내고 계신가요!</h1>
+    <p class="body-lg" id="lead"></p>
+  </section>
+
+  <div id="video" class="video"></div>
+
+  <main class="card">
+    <form id="form" novalidate>
+      <input type="text" name="_gotcha" id="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <div class="eyebrow">Address</div>
+      <h2 class="headline">받으실 주소를 알려 주세요</h2>
+      <p class="note caption" id="privacy"></p>
+
+      <div class="field">
+        <label class="label" for="nameKo">이름 (한글)</label>
+        <input id="nameKo" autocomplete="name" placeholder="이예림" maxlength="30">
+      </div>
+
+      <div class="field">
+        <label class="label" for="nameEn">영문 이름 <span class="opt">봉투에 이렇게 적을게요</span></label>
+        <input id="nameEn" autocomplete="off" autocapitalize="words" placeholder="Yerim Lee" maxlength="60">
+        <div class="hint">여권에 쓰는 이름처럼 이름 → 성 순서로 적어 주세요.</div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="addrShow">주소</label>
+        <div class="row">
+          <input id="addrShow" readonly placeholder="오른쪽 버튼으로 검색">
+          <button type="button" class="btn btn-pine" id="btnSearch">주소 검색</button>
+        </div>
+        <div id="pcWrap"><button type="button" id="pcClose" aria-label="주소 검색 닫기">×</button></div>
+        <div id="picked">
+          <div><span class="zip" id="pZip"></span><span id="pKo"></span></div>
+          <div class="en" id="pEn"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="detailKo">상세주소 <span class="opt">동 · 호수 · 층</span></label>
+        <input id="detailKo" placeholder="101동 1203호" maxlength="80">
+        <div class="hint">단독주택이라 상세주소가 없으면 “없음”이라고 적어 주세요.</div>
+        <details class="en-edit" id="enEdit">
+          <summary class="label">영문 상세주소 확인 · 수정</summary>
+          <div class="field">
+            <input id="detailEn" placeholder="101-dong 1203-ho" maxlength="80" autocapitalize="off" aria-label="영문 상세주소">
+            <div class="hint">한글 상세주소를 자동으로 바꿔 두었어요. 어색하면 직접 고쳐 주세요.</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="envelope" aria-label="봉투 미리보기">
+        <div class="tag">AIR MAIL · 봉투 미리보기</div>
+        <div class="stamp">🎴</div>
+        <pre id="envPreview" class="empty">이름과 주소를 넣으면
+여기에 봉투 주소가
+만들어져요</pre>
+      </div>
+
+      <div class="field">
+        <label class="label" for="message"><span id="msgLabel">한마디</span> <span class="opt">선택</span></label>
+        <textarea id="message" maxlength="500" placeholder="요즘 어떻게 지내세요? 아무 말이나 좋아요"></textarea>
+      </div>
+
+      <div class="err" id="err" role="alert"></div>
+      <button type="submit" class="btn btn-primary" id="btnSubmit">주소 보내기</button>
+    </form>
+
+    <div class="done" id="done">
+      <h2 class="headline">감사합니다!</h2>
+      <p>미국에서 한국까지는 3주 정도 걸릴 수도 있어요. 따뜻한 연말 보내세요❤️💚</p>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p class="caption" id="foot"></p>
+</footer>
+
+<script>
+  /* ───────────── ✏️ 여기만 바꾸면 돼요 ───────────── */
+  var CONFIG = {
+    formspree: 'xwlbbnbb',     // Formspree 폼 ID (https://formspree.io/f/ 뒤의 글자)
+    sender: '예림',      // 페이지에 보이는 보내는 사람 이름
+    video: '',           // 유튜브(일부 공개) 또는 구글 드라이브 영상 링크
+    vertical: true       // 휴대폰 세로 영상이면 true, 가로 영상이면 false
+  };
+  /* ─────────────────────────────────────────────── */
+
+  function toEmbedUrl(url){
+    url = String(url || '').trim();
+    if (!url) return '';
+    var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|live\/))([\w-]{11})/) ||
+            url.match(/youtube\.com\/watch\?(?:.*&)?v=([\w-]{11})/);
+    if (m) return 'https://www.youtube.com/embed/' + m[1] + '?rel=0&playsinline=1';
+    m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/) || url.match(/drive\.google\.com\/.*[?&]id=([\w-]+)/);
+    if (m) return 'https://drive.google.com/file/d/' + m[1] + '/preview';
+    return url;
+  }
+  var BOOT = {
+    to: (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 20),
+    sender: CONFIG.sender,
+    video: toEmbedUrl(CONFIG.video),
+    vertical: !!CONFIG.vertical
+  };
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { zonecode:'', roadKo:'', extraKo:'', roadEn:'', detailEnTouched:false };
+
+  // ───── 텍스트 채우기 ─────
+  function hasBatchim(ch){
+    var c = ch.charCodeAt(0);
+    if (c < 0xAC00 || c > 0xD7A3) return null;
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  var me = BOOT.sender || '나';
+  var meI = hasBatchim(me.slice(-1)) ? me + '이' : me;   // 예림 → 예림이
+  $('lead').textContent = '올 한 해를 마무리하며 저에게 소중한 당신께 연말카드를 보내드리려합니다. ' +
+                          '아래 주소만 남겨주신 후 언젠가 찾아올 당신을 위한 카드를 기다려주세요.';
+  $('privacy').textContent = '주소는 카드를 보내는 데만 쓰고, 저만 볼 수 있는 곳에 저장돼요.';
+  $('msgLabel').textContent = me + '에게 한마디';
+  $('foot').textContent = 'December 2026 · Austin, Texas · ' + me;
+  if (BOOT.to && !/\s/.test(BOOT.to) && BOOT.to.length >= 3) $('nameKo').value = BOOT.to;
+
+  // ───── 영상 ─────
+  var v = $('video');
+  v.className = 'video ' + (BOOT.vertical ? 'v' : 'h');
+  var frame = document.createElement('div');
+  frame.className = 'frame';
+  v.appendChild(frame);
+  if (BOOT.video) {
+    var f = document.createElement('iframe');
+    f.src = BOOT.video;
+    f.title = meI + '의 영상편지';
+    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.appendChild(f);
+  } else {
+    frame.innerHTML = '<div class="ph"><svg class="mini"><use href="#tree"/></svg><span>영상 편지 준비 중</span></div>';
+  }
+  var cap = document.createElement('div');
+  cap.className = 'caption';
+  cap.textContent = meI + '의 영상편지';
+  v.appendChild(cap);
+
+  // ───── 주소 검색 (카카오 우편번호) ─────
+  function PC(){ return (window.kakao && kakao.Postcode) || (window.daum && daum.Postcode) || null; }
+  var pcWrap = $('pcWrap'), pcMounted = false;
+
+  function openSearch(){
+    var P = PC();
+    if (!P) { showErr('주소 검색을 불러오지 못했어요. 잠시 후 새로고침해 주세요.'); return; }
+    pcWrap.style.display = 'block';
+    if (!pcMounted) {
+      new P({
+        width: '100%', height: '100%',
+        oncomplete: onPicked,
+        onresize: function(size){ pcWrap.style.height = Math.max(size.height, 420) + 'px'; }
+      }).embed(pcWrap, { autoClose: false });
+      pcMounted = true;
+    }
+    pcWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function closeSearch(){ pcWrap.style.display = 'none'; }
+  $('btnSearch').addEventListener('click', openSearch);
+  $('addrShow').addEventListener('click', openSearch);
+  $('pcClose').addEventListener('click', closeSearch);
+
+  function onPicked(data){
+    var road = data.roadAddress || data.autoRoadAddress || data.jibunAddress || data.address;
+    var roadEn = data.roadAddressEnglish || data.autoRoadAddressEnglish || data.jibunAddressEnglish || data.addressEnglish || '';
+    var extra = [];
+    if (data.bname && /[동로가]$/.test(data.bname)) extra.push(data.bname);
+    if (data.buildingName && data.apartment === 'Y') extra.push(data.buildingName);
+
+    state.zonecode = data.zonecode;
+    state.roadKo = road;
+    state.extraKo = extra.join(', ');
+    state.roadEn = roadEn;
+
+    $('addrShow').value = road;
+    $('pZip').textContent = data.zonecode;
+    $('pKo').textContent = road + (state.extraKo ? ' (' + state.extraKo + ')' : '');
+    $('pEn').textContent = roadEn;
+    $('picked').style.display = 'block';
+    closeSearch();
+    hideErr();
+    render();
+    setTimeout(function(){ $('detailKo').focus(); }, 200);
+  }
+
+  // ───── 상세주소 → 영문 자동 변환 ─────
+  var GANA = { '가':'Ga','나':'Na','다':'Da','라':'Ra','마':'Ma','바':'Ba','사':'Sa' };
+  function detailToEn(s){
+    var t = String(s || '').trim();
+    if (!t || /^없음$/.test(t)) return '';
+    t = t.replace(/지하\s*(\d+)\s*층/g, 'B$1F')
+         .replace(/(\d+)\s*층/g, '$1F')
+         .replace(/([가나다라마바사])\s*동/g, function(m, k){ return GANA[k] + '-dong'; })
+         .replace(/([A-Za-z0-9]+)\s*동/g, '$1-dong')
+         .replace(/([A-Za-z0-9]+)\s*호/g, '$1-ho')
+         .replace(/(\d+)\s*번지/g, '$1')
+         .replace(/[^\sA-Za-z0-9\-.,#()\/]*[ㄱ-ㅎㅏ-ㅣ가-힣]+[^\s,]*/g, '')   // 남은 한글 단어(아파트명 등)는 빼기
+         .replace(/\(\s*\)/g, '')
+         .replace(/\s*,\s*(,\s*)+/g, ', ')
+         .replace(/^[\s,]+|[\s,]+$/g, '')
+         .replace(/\s{2,}/g, ' ');
+    return t;
+  }
+  $('detailKo').addEventListener('input', function(){
+    if (!state.detailEnTouched) $('detailEn').value = detailToEn(this.value);
+    render();
+  });
+  $('detailEn').addEventListener('input', function(){ state.detailEnTouched = true; render(); });
+  $('nameEn').addEventListener('input', render);
+  $('nameKo').addEventListener('input', render);
+
+  // ───── 봉투 미리보기 (서버의 buildEnvelopeEn_ 과 같은 규칙) ─────
+  function envelopeEn(){
+    var name = $('nameEn').value.trim().replace(/\s+/g, ' ');
+    if (name === name.toLowerCase() || name === name.toUpperCase())
+      name = name.toLowerCase().replace(/(^|[\s\-'])([a-z])/g, function(m, p, c){ return p + c.toUpperCase(); });
+    var detail = $('detailKo').value.trim() === '없음' ? '' : $('detailEn').value.trim();
+    var parts = state.roadEn.split(',').map(function(x){ return x.trim(); }).filter(Boolean);
+    if (parts.length && /korea/i.test(parts[parts.length - 1])) parts.pop();
+    var street = parts.shift() || '';
+    var line2 = [detail, street].filter(Boolean).join(', ');
+    var line3 = (parts.join(', ') + ' ' + state.zonecode).trim();
+    return [name || 'Your Name', line2, line3, 'SOUTH KOREA'].filter(Boolean).join('\n');
+  }
+  function render(){
+    var pre = $('envPreview');
+    if (!state.zonecode) return;
+    pre.textContent = envelopeEn();
+    pre.className = '';
+  }
+
+  // ───── 제출 ─────
+  function showErr(msg){ var e = $('err'); e.textContent = msg; e.style.display = 'block'; }
+  function hideErr(){ $('err').style.display = 'none'; }
+
+  $('form').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    hideErr();
+    var nameKo = $('nameKo').value.trim();
+    var nameEn = $('nameEn').value.trim();
+    var detailKo = $('detailKo').value.trim();
+    var detailEn = $('detailEn').value.trim();
+
+    if (!nameKo) return showErr('이름(한글)을 적어 주세요.'), $('nameKo').focus();
+    if (!/^[A-Za-z][A-Za-z .,'\-]*$/.test(nameEn)) return showErr('영문 이름은 알파벳으로만 적어 주세요. (예: Yerim Lee)'), $('nameEn').focus();
+    if (!state.zonecode) return showErr('주소 검색으로 주소를 먼저 골라 주세요.');
+    if (!detailKo) return showErr('상세주소(동·호수)를 적어 주세요. 없으면 “없음”이라고 적어도 돼요.'), $('detailKo').focus();
+    if (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(detailEn)) { $('enEdit').open = true; return showErr('영문 상세주소에 한글이 남아 있어요. 영어와 숫자로만 고쳐 주세요.'); }
+    if (detailKo !== '없음' && !detailEn && /\d/.test(detailKo)) { $('enEdit').open = true; return showErr('영문 상세주소를 한 번 확인해 주세요.'); }
+
+    var btn = $('btnSubmit');
+    btn.disabled = true; btn.textContent = '보내는 중…';
+
+    var name = nameEn.replace(/\s+/g, ' ');
+    if (name === name.toLowerCase() || name === name.toUpperCase())
+      name = name.toLowerCase().replace(/(^|[\s\-'])([a-z])/g, function(m, p, c){ return p + c.toUpperCase(); });
+    var noDetail = detailKo === '없음';
+    var dKo = noDetail ? '' : detailKo, dEn = noDetail ? '' : detailEn;
+    var addressKo = state.roadKo + (dKo ? ', ' + dKo : '') + (state.extraKo ? ' (' + state.extraKo + ')' : '');
+    var envEn = envelopeEn();
+    if (!CONFIG.formspree) {
+      btn.disabled = false; btn.textContent = '주소 보내기';
+      return showErr('아직 주소를 받을 준비가 안 됐어요. 조금 뒤에 다시 와 주세요.');
+    }
+    var data = {
+      _subject: '연말 카드 주소 · ' + nameKo,
+      _gotcha: $('gotcha').value,
+      to: BOOT.to, nameKo: nameKo, nameEn: name, zonecode: state.zonecode,
+      addressKo: addressKo,
+      addressEn: envEn.split('\n').slice(1).join(', '),
+      envelopeEn: envEn,
+      envelopeKoEn: [name + ' (' + nameKo + ')', state.zonecode + ' ' + addressKo, 'SOUTH KOREA'].join('\n'),
+      message: $('message').value.trim(),
+      roadKo: state.roadKo, detailKo: dKo, extraKo: state.extraKo, roadEn: state.roadEn, detailEn: dEn
+    };
+    fetch('https://formspree.io/f/' + CONFIG.formspree, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      $('form').style.display = 'none';
+      $('done').style.display = 'block';
+      $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).catch(function(){
+      btn.disabled = false; btn.textContent = '주소 보내기';
+      showErr('저장하다가 문제가 생겼어요. 잠시 후 다시 해 주세요.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
