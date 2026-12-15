@@ -288,9 +288,36 @@
     input,textarea{caret-color:var(--pine)}
     a{text-underline-offset:3px}
 
+    /* ── 카드 펼침 연출 ── */
+    .snowfront{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4}
+    .fold{position:fixed; z-index:30; pointer-events:none; perspective:1100px; transform-origin:50% 60%; will-change:transform}
+    .fold-inside,.fold-cover,.fold-front,.fold-back{position:absolute; inset:0}
+    .fold-inside{background:#f1eadc; box-shadow:0 1px 1px rgba(0,0,0,.45), 0 18px 34px -12px rgba(0,0,0,.8);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--ink)}
+    .fold-inside::before{content:""; position:absolute; inset:8px; border:1.5px dotted #a9a395}
+    .fold-msg{font-family:var(--script); font-size:26px; line-height:1}
+    .fold-sign{font-family:var(--serif); font-size:12px; color:var(--ink-muted)}
+    .fold-cover{transform-origin:0 50%; transform-style:preserve-3d}
+    .fold-front,.fold-back{backface-visibility:hidden; -webkit-backface-visibility:hidden}
+    .fold-front{background:var(--cream); color:var(--ink); box-shadow:0 1px 1px rgba(0,0,0,.45)}
+    .fold-front::before{content:""; position:absolute; inset:8px; border:1.5px dotted #a9a395}
+    .fold-front .tree{position:absolute; left:50%; top:26px; width:22px; height:30px; margin-left:-11px; --mini-t:var(--pine)}
+    .fold-front .for{position:absolute; left:0; right:0; top:68px; text-align:center; font-family:var(--script); font-size:27px; line-height:1}
+    .fold-front .seal{position:absolute; left:50%; bottom:24px; width:16px; height:16px; margin-left:-8px; border-radius:var(--radius-pill); background:var(--berry)}
+    .fold-back{background:#e9e0cf; transform:rotateY(180deg)}
+    .morph{position:fixed; left:0; top:0; z-index:31; pointer-events:none; background:#f1eadc; transform-origin:0 0; will-change:transform}
+    .morph-dark{position:absolute; inset:0; background:#000; opacity:0}
+    .stage.seq{transition:opacity 480ms var(--ease-out), visibility 0s}
+    .stage.seq .stage-inner{transform:none; transition:none}
+    .stage.seq .screen{opacity:0}
+    .stage.seq .stage-cap{opacity:0; transform:translateY(8px)} .stage.seq .skip{opacity:0}
+    .stage.seq .stage-cap,.stage.seq .skip,.stage.seq .screen{transition:none}
+    .stage-cap{transition:opacity 320ms var(--ease-out) 80ms, transform 320ms var(--ease-out) 80ms}
+    .stage .skip{transition:opacity 320ms var(--ease-out) 140ms, transform 160ms var(--ease-out)}
+
     @media (prefers-reduced-motion: reduce){
       .enter,.hero-photo.enter{animation:none; opacity:1; transform:none}
-      .card3d .face::after{animation:none} .snowfall{display:none}
+      .card3d .face::after{animation:none} .snowfall,.snowfront{display:none}
       .stage-inner,.stage.open .stage-inner,.letter{transform:none}
       .card3d .face,.card3d.lift .face,.card3d:active .face{transition:none}
       .done.in{animation:none}
@@ -324,6 +351,7 @@
     </button>
     <p class="hero-hint" id="hint">카드를 눌러 열어 보세요</p>
   </div>
+  <canvas class="snowfront" id="snowfront" aria-hidden="true"></canvas>
 </header>
 
 <div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="영상편지" aria-hidden="true">
@@ -470,27 +498,44 @@
   screen.className = 'screen ' + (BOOT.vertical ? 'v' : 'h');
   $('stageCap').textContent = meI + '의 영상편지';
 
-  // 창가에 내리는 눈 (가볍게)
-  (function(){
-    var cv = $('snowfall'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // 눈: 뒤쪽 층(작고 느림)과 앞쪽 층(크고 부드러움), 바람이 천천히 오감
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function snowLayer(cv, opt){
+    if (!cv || reduceMotion) return;
     var ctx = cv.getContext('2d'), W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [], run = true;
     function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
     size(); addEventListener('resize', size);
-    var n = Math.round(Math.min(90, W * H / 9000));
-    for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.8, v: .25 + Math.random() * .7, s: Math.random() * 6 });
+    function make(y){
+      var z = opt.zMin + Math.random() * (opt.zMax - opt.zMin);            // 0 = 멀리, 1 = 가까이
+      return { x: Math.random() * W, y: y, z: z, r: opt.r[0] + z * (opt.r[1] - opt.r[0]),
+               v: opt.v[0] + z * (opt.v[1] - opt.v[0]), a: opt.a[0] + z * (opt.a[1] - opt.a[0]),
+               s: Math.random() * 6.283, w: .5 + Math.random() };
+    }
+    var n = Math.round(Math.min(opt.max, W * H / opt.per));
+    for (var i = 0; i < n; i++) flakes.push(make(Math.random() * H));
+    var last = 0;
     function tick(t){
       if (!run) return;
-      ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(245,239,227,.85)';
+      var dt = last ? Math.min((t - last) / 16.7, 3) : 1; last = t;
+      var gust = Math.sin(t / 5200) * .45 + Math.sin(t / 2300) * .15;     // 천천히 바뀌는 바람
+      ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i]; f.y += f.v; f.x += Math.sin(t / 1600 + f.s) * .25;
-        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+        var f = flakes[i];
+        f.y += f.v * dt;
+        f.x += (gust * (.4 + f.z) + Math.sin(t / 1400 * f.w + f.s) * .35 * f.z) * dt;
+        if (f.y > H + 8) { flakes[i] = make(-8); continue; }
+        if (f.x > W + 8) f.x = -8; else if (f.x < -8) f.x = W + 8;
+        if (opt.soft) { ctx.fillStyle = 'rgba(245,239,227,' + (f.a * .28).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 2, 0, 6.283); ctx.fill(); }
+        ctx.fillStyle = 'rgba(245,239,227,' + f.a.toFixed(3) + ')';
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
       }
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
-    new IntersectionObserver(function(e){ var vis = e[0].isIntersecting; if (vis && !run) { run = true; requestAnimationFrame(tick); } else if (!vis) run = false; }).observe(cv);
-  })();
+    new IntersectionObserver(function(e){ var vis = e[0].isIntersecting; if (vis && !run) { run = true; last = 0; requestAnimationFrame(tick); } else if (!vis) run = false; }).observe(cv);
+  }
+  snowLayer($('snowfall'),  { max: 110, per: 7000,  zMin: 0,  zMax: 1, r: [.5, 1.9], v: [.25, 1.0], a: [.35, .9] });
+  snowLayer($('snowfront'), { max: 9,   per: 40000, zMin: .7, zMax: 1, r: [2.4, 3.8], v: [1.2, 1.9], a: [.45, .75], soft: true });
 
   if (ytId) {
     window.onYouTubeIframeAPIReady = function(){
@@ -513,13 +558,14 @@
     $('skip').classList.add('loud');
   }
 
-  function openStage(){
-    if (!BOOT.video) { toLetter(); return; }
-    card.classList.add('lift');
-    stage.classList.add('open'); stage.setAttribute('aria-hidden', 'false');
-    if (ytId) {
-      if (ytReady) yt.playVideo(); else wantPlay = true;     // 탭한 순간 재생해야 휴대폰에서도 소리와 함께 재생돼요
-    } else if (!screen.querySelector('iframe')) {
+  var EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)', EASE_IN_OUT = 'cubic-bezier(0.77, 0, 0.175, 1)', EASE_DRAWER = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  var busy = false;
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function anim(el, frames, o){ var a = el.animate(frames, Object.assign({ fill: 'forwards' }, o)); return a.finished; }
+
+  function startVideo(){
+    if (ytId) { if (ytReady) yt.playVideo(); else wantPlay = true; }
+    else if (!screen.querySelector('iframe')) {
       var f = document.createElement('iframe');
       f.src = BOOT.video; f.title = meI + '의 영상편지';
       f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
@@ -527,11 +573,66 @@
       screen.replaceChild(f, $('player'));
     }
   }
+  function openStage(){                                   // 바로 열기 (다시 보기, 동작 줄이기)
+    if (!BOOT.video) { toLetter(); return; }
+    stage.classList.add('open'); stage.setAttribute('aria-hidden', 'false');
+    startVideo();
+  }
+
+  // 카드 → 살짝 들림 → 표지가 펼쳐짐 → 속지가 커지며 영상 화면이 됨
+  async function openCard(){
+    if (busy) return;
+    if (!BOOT.video || reduceMotion || !Element.prototype.animate) { openStage(); return; }
+    busy = true;
+    var face = card.querySelector('.face');
+    var r = face.getBoundingClientRect(), w = face.offsetWidth, h = face.offsetHeight;
+    var fold = document.createElement('div');
+    fold.className = 'fold';
+    fold.style.cssText = 'left:' + (r.left + r.width / 2 - w / 2) + 'px;top:' + (r.top + r.height / 2 - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px';
+    fold.innerHTML =
+      '<div class="fold-inside"><span class="fold-msg">Happy 2027</span><span class="fold-sign">' + me + '</span></div>' +
+      '<div class="fold-cover"><div class="fold-front">' + face.innerHTML + '</div><div class="fold-back"></div></div>';
+    document.body.appendChild(fold);
+    card.style.visibility = 'hidden';
+    var cover = fold.querySelector('.fold-cover'), inside = fold.querySelector('.fold-inside');
+
+    // 1) 살짝 들림: 기울기를 펴며 떠오름
+    await anim(fold, [{ transform: 'translateY(0) rotate(-4deg) scale(1)' }, { transform: 'translateY(-26px) rotate(0deg) scale(1.08)' }],
+               { duration: 320, easing: EASE_OUT });
+    // 2) 펼쳐짐: 표지가 왼쪽 접힌 선을 따라 열리고, 펼친 카드가 가운데로 옴
+    await Promise.all([
+      anim(cover, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-172deg)' }], { duration: 640, easing: EASE_IN_OUT }),
+      anim(fold, [{ transform: 'translateY(-26px) rotate(0deg) scale(1.08)' }, { transform: 'translate(' + (w * .54) + 'px, -26px) rotate(0deg) scale(1.08)' }],
+           { duration: 640, easing: EASE_IN_OUT })
+    ]);
+    await wait(220);
+
+    // 3) 영상으로: 속지가 영상 자리까지 커지고 밤이 걷힘
+    stage.classList.add('open', 'seq'); stage.setAttribute('aria-hidden', 'false');
+    var sr = screen.getBoundingClientRect(), ir = inside.getBoundingClientRect();
+    var morph = document.createElement('div');
+    morph.className = 'morph';
+    morph.style.cssText = 'width:' + sr.width + 'px;height:' + sr.height + 'px';
+    morph.innerHTML = '<span class="morph-dark"></span>';
+    document.body.appendChild(morph);
+    var from = 'translate(' + ir.left + 'px,' + ir.top + 'px) scale(' + (ir.width / sr.width) + ',' + (ir.height / sr.height) + ')';
+    var to = 'translate(' + sr.left + 'px,' + sr.top + 'px) scale(1,1)';
+    anim(fold, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'linear' });
+    await Promise.all([
+      anim(morph, [{ transform: from }, { transform: to }], { duration: 580, easing: EASE_DRAWER }),
+      anim(morph.firstChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: 160, easing: EASE_OUT })
+    ]);
+    stage.classList.remove('seq');                        // 영상 화면 등장, 설명과 건너뛰기 버튼이 뒤따름
+    startVideo();
+    await wait(60);
+    morph.remove(); fold.remove();
+    busy = false;
+  }
   function closeStage(){
     wantPlay = false;
     if (yt && ytReady && yt.pauseVideo) { try { yt.pauseVideo(); } catch (e) {} }
-    stage.classList.remove('open'); stage.setAttribute('aria-hidden', 'true');
-    card.classList.remove('lift');
+    stage.classList.remove('open', 'seq'); stage.setAttribute('aria-hidden', 'true');
+    card.style.visibility = '';
   }
   function toLetter(){
     closeStage();
@@ -541,7 +642,7 @@
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ letter.classList.add('in'); }); });
     setTimeout(function(){ letter.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
   }
-  card.addEventListener('click', openStage);
+  card.addEventListener('click', openCard);
   $('skip').addEventListener('click', toLetter);
   $('replay').addEventListener('click', function(){
     if (ytId && yt && ytReady) { try { yt.seekTo(0); } catch (e) {} }
