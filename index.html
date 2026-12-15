@@ -160,6 +160,64 @@
     /* 아이콘용 작은 소나무 */
     .mini{--mini-t:var(--pine)}
     .video .ph .mini{--mini-t:var(--sage)}
+    /* ── 오두막 장면 ── */
+    body{background:var(--paper)}
+    .scene{position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; background:var(--paper-deep)}
+    .room{position:absolute; inset:0; width:100%; height:100%; display:block}
+    .room .wall{fill:var(--paper-deep)} .room .plank{stroke:var(--rule); stroke-width:1}
+    .s-eyebrow{font-family:var(--sans); font-size:10px; letter-spacing:.3em; fill:var(--ink)}
+    .s-greet{font-family:var(--script); font-size:48px; fill:var(--ink)}
+    .s-title{font-family:var(--display); font-size:19px; fill:var(--ink)}
+    .room .frame{fill:var(--pine)} .room .sill{fill:var(--pine-deep)}
+    .room .sky{fill:var(--sky)} .room .moon{fill:var(--paper)}
+    .room .t-dark{fill:var(--pine-deep)} .room .t-mid{fill:var(--pine)} .room .t-light{fill:var(--sage)}
+    .room .trunk,.room .roof,.room .pot,.room .berry,.room .seal{fill:var(--berry)}
+    .room .wall-h,.room .snowground{fill:var(--paper)} .room .door{fill:var(--pine-deep)} .room .lamp{fill:var(--tinsel)}
+    .room .tinsel{fill:none; stroke:var(--tinsel); stroke-width:1.6; stroke-dasharray:1.5 3; stroke-linecap:round}
+    .room .garland{fill:none; stroke:var(--pine-deep); stroke-width:7; stroke-linecap:round}
+    .room .desk-top{fill:var(--pine)} .room .desk-front{fill:var(--pine-deep)}
+    .room .drawer{fill:none; stroke:var(--pine); stroke-width:2}
+    .room .holder{fill:var(--pine-deep)} .room .wax{fill:var(--card)}
+    .room .flame-out{fill:var(--berry)} .room .flame-in{fill:var(--card)}
+    .room .star{fill:var(--tinsel)}
+    .flame{transform-box:fill-box; transform-origin:50% 100%; animation:flicker 2.4s ease-in-out infinite}
+    @keyframes flicker{0%,100%{transform:scale(1,1)} 30%{transform:scale(.92,1.06)} 60%{transform:scale(1.04,.95)}}
+    .flake-s{fill:var(--paper); animation:fall linear infinite}
+    @keyframes fall{from{transform:translate(0,-12px)} to{transform:translate(var(--dx),236px)}}
+
+    .card-btn{cursor:pointer; outline:none}
+    .card-body{transform:translate(200px,644px) rotate(-5deg); transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+    .card-btn:hover .card-body,.card-btn:focus-visible .card-body{transform:translate(200px,636px) rotate(-3deg)}
+    .card-btn.lift .card-body{transform:translate(200px,600px) rotate(0deg) scale(1.12)}
+    .card-hit{fill:transparent}
+    .card-shadow{fill:var(--pine-deep)} .card-face{fill:var(--card); stroke:var(--rule); stroke-width:1}
+    .card-inner{fill:none; stroke:var(--tinsel); stroke-width:1.5; stroke-dasharray:2 3}
+    .card-ring{fill:none; stroke:var(--berry); stroke-width:2; stroke-dasharray:6 5; animation:ring 1.8s ease-in-out infinite}
+    .card-btn.opened .card-ring{display:none}
+    .card-btn:focus-visible .card-ring{stroke-width:3; animation:none}
+    @keyframes ring{0%,100%{opacity:.2} 50%{opacity:1}}
+    .card-for{font-family:var(--script); font-size:22px; fill:var(--ink)}
+    .s-hint{font-family:var(--sans); font-size:15px; letter-spacing:.04em; fill:var(--on-pine)}
+
+    /* ── 영상 무대 ── */
+    .stage{position:fixed; inset:0; z-index:20; background:var(--pine-deep); display:grid; place-items:center; padding:var(--space-3);
+      opacity:0; visibility:hidden; transition:opacity .45s ease, visibility 0s linear .45s}
+    .stage.open{opacity:1; visibility:visible; transition:opacity .45s ease}
+    .stage-inner{width:min(100%, 720px); text-align:center}
+    .screen{background:var(--card); padding:var(--space-2); border:1px solid var(--rule); box-shadow:4px 4px 0 #0b120e; margin:0 auto}
+    .screen.h{width:100%} .screen.v{width:min(100%, 46vh)}
+    .screen>#player,.screen iframe{display:block; width:100%; border:0; background:#000}
+    .screen.h>#player,.screen.h iframe{aspect-ratio:16/9} .screen.v>#player,.screen.v iframe{aspect-ratio:9/16}
+    .stage-cap{font-family:var(--serif); font-size:13px; color:var(--on-pine); margin:var(--space-3) 0 var(--space-2)}
+    .skip{appearance:none; background:none; border:0; cursor:pointer; font-family:var(--sans); font-size:15px; letter-spacing:.02em;
+      color:var(--on-pine); text-decoration:underline; text-underline-offset:4px; padding:var(--space-2)}
+    .skip.loud{background:var(--berry); color:var(--on-berry); text-decoration:none; border-radius:var(--radius-sm); padding:11px var(--space-3)}
+
+    .letter{padding-top:var(--space-5)}
+    .letter .intro{padding-top:0}
+    .replay{appearance:none; background:none; border:1px solid var(--border-strong); border-radius:var(--radius-sm); cursor:pointer;
+      font-family:var(--sans); font-size:14px; color:var(--pine); padding:7px 14px; margin-top:var(--space-2)}
+    @media (prefers-reduced-motion: reduce){ .flake-s,.flame,.card-ring{animation:none} .card-body,.stage{transition:none} }
   </style>
 </head>
 <body>
@@ -171,19 +229,76 @@
   </symbol>
 </svg>
 
-<header class="sky-band">
-  <div class="eyebrow">Season 2026–27</div>
-  <p class="greeting-xl">Season's Greetings</p>
-  <svg class="forest" viewBox="0 0 420 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect class="trunk" x="-8.4" y="120.2" width="4.8" height="7.8"/><polygon class="t-light" points="-6.0,93.1 -26.1,120.2 14.1,120.2"/><polygon class="t-light" points="-6.0,74.3 -21.6,101.5 9.6,101.5"/><polygon class="t-light" points="-6.0,55.5 -17.2,82.7 5.2,82.7"/><rect class="trunk" x="8.7" y="119.1" width="5.5" height="8.9"/><polygon class="t-light" points="11.5,87.8 -11.6,119.1 34.6,119.1"/><polygon class="t-light" points="11.5,66.1 -6.5,97.4 29.5,97.4"/><polygon class="t-light" points="11.5,44.5 -1.4,75.8 24.4,75.8"/><rect class="trunk" x="25.6" y="119.5" width="5.3" height="8.5"/><polygon class="t-light" points="28.2,89.6 6.2,119.5 50.3,119.5"/><polygon class="t-light" points="28.2,69.0 11.0,98.9 45.4,98.9"/><polygon class="t-light" points="28.2,48.4 15.9,78.2 40.6,78.2"/><rect class="trunk" x="45.8" y="121.2" width="4.2" height="6.8"/><polygon class="t-light" points="47.9,97.4 30.3,121.2 65.5,121.2"/><polygon class="t-light" points="47.9,80.9 34.2,104.7 61.6,104.7"/><polygon class="t-light" points="47.9,64.5 38.0,88.3 57.7,88.3"/><rect class="trunk" x="66.9" y="121.3" width="4.2" height="6.7"/><polygon class="t-light" points="69.0,97.7 51.6,121.3 86.4,121.3"/><polygon class="t-light" points="69.0,81.4 55.4,105.0 82.5,105.0"/><polygon class="t-light" points="69.0,65.1 59.2,88.7 78.7,88.7"/><rect class="trunk" x="87.2" y="121.1" width="4.2" height="6.9"/><polygon class="t-light" points="89.3,97.2 71.6,121.1 107.0,121.1"/><polygon class="t-light" points="89.3,80.6 75.5,104.6 103.1,104.6"/><polygon class="t-light" points="89.3,64.1 79.4,88.0 99.2,88.0"/><rect class="trunk" x="103.7" y="119.9" width="5.0" height="8.1"/><polygon class="t-light" points="106.2,91.4 85.2,119.9 127.2,119.9"/><polygon class="t-light" points="106.2,71.8 89.8,100.2 122.6,100.2"/><polygon class="t-light" points="106.2,52.1 94.4,80.6 118.0,80.6"/><rect class="trunk" x="128.3" y="121.0" width="4.4" height="7.0"/><polygon class="t-light" points="130.5,96.3 112.3,121.0 148.7,121.0"/><polygon class="t-light" points="130.5,79.3 116.3,103.9 144.7,103.9"/><polygon class="t-light" points="130.5,62.2 120.3,86.9 140.7,86.9"/><rect class="trunk" x="146.0" y="119.1" width="5.5" height="8.9"/><polygon class="t-light" points="148.7,88.1 125.8,119.1 171.6,119.1"/><polygon class="t-light" points="148.7,66.7 130.9,97.7 166.6,97.7"/><polygon class="t-light" points="148.7,45.3 135.9,76.3 161.5,76.3"/><rect class="trunk" x="171.5" y="119.3" width="5.4" height="8.7"/><polygon class="t-light" points="174.2,89.0 151.8,119.3 196.6,119.3"/><polygon class="t-light" points="174.2,68.0 156.7,98.4 191.7,98.4"/><polygon class="t-light" points="174.2,47.0 161.6,77.4 186.7,77.4"/><rect class="trunk" x="191.0" y="117.9" width="6.3" height="10.1"/><polygon class="t-light" points="194.2,82.5 168.0,117.9 220.3,117.9"/><polygon class="t-light" points="194.2,58.0 173.8,93.4 214.5,93.4"/><polygon class="t-light" points="194.2,33.6 179.5,69.0 208.8,69.0"/><rect class="trunk" x="207.6" y="118.3" width="6.0" height="9.7"/><polygon class="t-light" points="210.6,84.4 185.6,118.3 235.7,118.3"/><polygon class="t-light" points="210.6,61.0 191.1,94.9 230.1,94.9"/><polygon class="t-light" points="210.6,37.6 196.6,71.5 224.6,71.5"/><rect class="trunk" x="227.3" y="120.9" width="4.4" height="7.1"/><polygon class="t-light" points="229.5,96.0 211.1,120.9 247.9,120.9"/><polygon class="t-light" points="229.5,78.8 215.2,103.7 243.9,103.7"/><polygon class="t-light" points="229.5,61.6 219.2,86.5 239.8,86.5"/><rect class="trunk" x="244.3" y="120.3" width="4.8" height="7.7"/><polygon class="t-light" points="246.7,93.3 226.8,120.3 266.6,120.3"/><polygon class="t-light" points="246.7,74.7 231.2,101.7 262.2,101.7"/><polygon class="t-light" points="246.7,56.0 235.5,83.0 257.8,83.0"/><rect class="trunk" x="268.6" y="120.7" width="4.5" height="7.3"/><polygon class="t-light" points="270.9,95.4 252.1,120.7 289.6,120.7"/><polygon class="t-light" points="270.9,77.8 256.2,103.2 285.5,103.2"/><polygon class="t-light" points="270.9,60.3 260.4,85.7 281.3,85.7"/><rect class="trunk" x="289.9" y="119.1" width="5.5" height="8.9"/><polygon class="t-light" points="292.7,87.9 269.7,119.1 315.7,119.1"/><polygon class="t-light" points="292.7,66.4 274.7,97.6 310.6,97.6"/><polygon class="t-light" points="292.7,44.9 279.8,76.1 305.5,76.1"/><rect class="trunk" x="309.7" y="119.4" width="5.3" height="8.6"/><polygon class="t-light" points="312.4,89.4 290.2,119.4 334.5,119.4"/><polygon class="t-light" points="312.4,68.7 295.1,98.7 329.7,98.7"/><polygon class="t-light" points="312.4,48.0 300.0,78.0 324.8,78.0"/><rect class="trunk" x="326.9" y="121.2" width="4.2" height="6.8"/><polygon class="t-light" points="329.0,97.3 311.4,121.2 346.6,121.2"/><polygon class="t-light" points="329.0,80.9 315.3,104.7 342.8,104.7"/><polygon class="t-light" points="329.0,64.4 319.2,88.2 338.9,88.2"/><rect class="trunk" x="344.3" y="119.0" width="5.6" height="9.0"/><polygon class="t-light" points="347.1,87.3 323.7,119.0 370.5,119.0"/><polygon class="t-light" points="347.1,65.4 328.8,97.1 365.3,97.1"/><polygon class="t-light" points="347.1,43.5 334.0,75.2 360.2,75.2"/><rect class="trunk" x="365.0" y="120.3" width="4.8" height="7.7"/><polygon class="t-light" points="367.4,93.2 347.4,120.3 387.3,120.3"/><polygon class="t-light" points="367.4,74.5 351.8,101.6 382.9,101.6"/><polygon class="t-light" points="367.4,55.8 356.2,82.9 378.5,82.9"/><rect class="trunk" x="386.7" y="119.8" width="5.1" height="8.2"/><polygon class="t-light" points="389.2,91.0 367.9,119.8 410.5,119.8"/><polygon class="t-light" points="389.2,71.1 372.6,99.9 405.8,99.9"/><polygon class="t-light" points="389.2,51.2 377.3,80.0 401.1,80.0"/><rect class="trunk" x="405.3" y="118.5" width="5.9" height="9.5"/><polygon class="t-light" points="408.2,85.4 383.8,118.5 432.6,118.5"/><polygon class="t-light" points="408.2,62.6 389.1,95.7 427.3,95.7"/><polygon class="t-light" points="408.2,39.7 394.5,72.8 421.9,72.8"/><rect class="snow" x="0" y="138" width="420" height="12"/><rect class="wall" x="300" y="110" width="40" height="30"/><rect class="trunk" x="328" y="88" width="6" height="14"/><polygon class="roof" points="294,110 320,90 346,110"/><polyline class="tinsel" points="294,110 320,90 346,110"/><rect class="door" x="315" y="123" width="10" height="17"/><rect class="trunk" x="-5.1" y="138.1" width="6.1" height="9.9"/><polygon class="t-dark" points="-2.0,103.6 -27.5,138.1 23.5,138.1"/><polygon class="t-dark" points="-2.0,79.8 -21.9,114.3 17.9,114.3"/><polygon class="t-dark" points="-2.0,55.9 -16.3,90.5 12.3,90.5"/><rect class="trunk" x="19.3" y="136.4" width="7.2" height="11.6"/><polygon class="t-mid" points="22.9,96.0 -6.9,136.4 52.7,136.4"/><polygon class="t-mid" points="22.9,68.1 -0.4,108.5 46.2,108.5"/><polygon class="t-mid" points="22.9,40.2 6.2,80.6 39.6,80.6"/><rect class="trunk" x="47.4" y="135.2" width="7.9" height="12.8"/><polygon class="t-dark" points="51.4,90.5 18.4,135.2 84.4,135.2"/><polygon class="t-dark" points="51.4,59.6 25.6,104.3 77.1,104.3"/><polygon class="t-dark" points="51.4,28.8 32.9,73.5 69.9,73.5"/><rect class="trunk" x="68.4" y="133.7" width="8.9" height="14.3"/><polygon class="t-mid" points="72.8,83.7 36.0,133.7 109.7,133.7"/><polygon class="t-mid" points="72.8,49.2 44.1,99.2 101.6,99.2"/><polygon class="t-mid" points="72.8,14.7 52.2,64.7 93.5,64.7"/><rect class="trunk" x="88.9" y="137.1" width="6.8" height="10.9"/><polygon class="t-dark" points="92.3,98.9 64.1,137.1 120.4,137.1"/><polygon class="t-dark" points="92.3,72.5 70.3,110.7 114.2,110.7"/><polygon class="t-dark" points="92.3,46.2 76.5,84.4 108.0,84.4"/><rect class="trunk" x="116.5" y="138.7" width="5.8" height="9.3"/><polygon class="t-mid" points="119.4,106.1 95.3,138.7 143.4,138.7"/><polygon class="t-mid" points="119.4,83.6 100.6,116.2 138.1,116.2"/><polygon class="t-mid" points="119.4,61.1 105.9,93.7 132.8,93.7"/><rect class="trunk" x="140.5" y="139.4" width="5.4" height="8.6"/><polygon class="t-dark" points="143.2,109.1 120.9,139.4 165.5,139.4"/><polygon class="t-dark" points="143.2,88.3 125.8,118.5 160.6,118.5"/><polygon class="t-dark" points="143.2,67.4 130.7,97.6 155.7,97.6"/><rect class="trunk" x="165.2" y="135.0" width="8.1" height="13.0"/><polygon class="t-mid" points="169.2,89.6 135.7,135.0 202.8,135.0"/><polygon class="t-mid" points="169.2,58.2 143.1,103.6 195.4,103.6"/><polygon class="t-mid" points="169.2,26.8 150.5,72.2 188.0,72.2"/><rect class="trunk" x="189.9" y="134.3" width="8.5" height="13.7"/><polygon class="t-dark" points="194.1,86.6 158.8,134.3 229.4,134.3"/><polygon class="t-dark" points="194.1,53.6 166.6,101.4 221.6,101.4"/><polygon class="t-dark" points="194.1,20.6 174.4,68.4 213.9,68.4"/><rect class="trunk" x="212.0" y="135.4" width="7.8" height="12.6"/><polygon class="t-mid" points="215.9,91.4 183.4,135.4 248.4,135.4"/><polygon class="t-mid" points="215.9,61.0 190.5,105.0 241.2,105.0"/><polygon class="t-mid" points="215.9,30.7 197.7,74.7 234.1,74.7"/><rect class="trunk" x="237.3" y="136.1" width="7.4" height="11.9"/><polygon class="t-dark" points="241.0,94.5 210.3,136.1 271.7,136.1"/><polygon class="t-dark" points="241.0,65.8 217.1,107.4 264.9,107.4"/><polygon class="t-dark" points="241.0,37.1 223.8,78.7 258.2,78.7"/><rect class="trunk" x="260.3" y="134.6" width="8.3" height="13.4"/><polygon class="t-mid" points="264.5,87.5 229.8,134.6 299.2,134.6"/><polygon class="t-mid" points="264.5,55.0 237.4,102.1 291.6,102.1"/><polygon class="t-mid" points="264.5,22.6 245.0,69.6 283.9,69.6"/><rect class="trunk" x="362.3" y="136.8" width="7.0" height="11.2"/><polygon class="t-dark" points="365.8,97.4 336.8,136.8 394.9,136.8"/><polygon class="t-dark" points="365.8,70.2 343.2,109.6 388.5,109.6"/><polygon class="t-dark" points="365.8,43.1 349.6,82.4 382.1,82.4"/><rect class="trunk" x="389.1" y="139.2" width="5.4" height="8.8"/><polygon class="t-mid" points="391.8,108.6 369.2,139.2 414.4,139.2"/><polygon class="t-mid" points="391.8,87.4 374.1,118.1 409.5,118.1"/><polygon class="t-mid" points="391.8,66.2 379.1,96.9 404.5,96.9"/><rect class="trunk" x="414.4" y="135.7" width="7.6" height="12.3"/><polygon class="t-dark" points="418.2,92.7 386.5,135.7 449.9,135.7"/><polygon class="t-dark" points="418.2,63.0 393.5,106.0 443.0,106.0"/><polygon class="t-dark" points="418.2,33.4 400.4,76.4 436.0,76.4"/><circle class="flake" cx="345" cy="37" r="1.6"/><circle class="flake" cx="373" cy="44" r="1.6"/><circle class="flake" cx="149" cy="75" r="1.6"/><circle class="flake" cx="25" cy="93" r="1.2"/><circle class="flake" cx="310" cy="50" r="1.6"/><circle class="flake" cx="34" cy="56" r="2"/><circle class="flake" cx="117" cy="20" r="1.6"/><circle class="flake" cx="363" cy="36" r="1.6"/><circle class="flake" cx="414" cy="83" r="1.6"/><circle class="flake" cx="402" cy="22" r="1.2"/><circle class="flake" cx="64" cy="80" r="1.2"/><circle class="flake" cx="204" cy="72" r="1.6"/><circle class="flake" cx="118" cy="21" r="2"/><circle class="flake" cx="155" cy="70" r="1.2"/><circle class="flake" cx="290" cy="64" r="2"/><circle class="flake" cx="275" cy="90" r="1.6"/><circle class="flake" cx="378" cy="94" r="2"/><circle class="flake" cx="335" cy="50" r="1.6"/><circle class="flake" cx="166" cy="60" r="1.6"/><circle class="flake" cx="26" cy="12" r="1.2"/><circle class="flake" cx="185" cy="17" r="2"/><circle class="flake" cx="22" cy="4" r="1.2"/><circle class="flake" cx="225" cy="114" r="2"/><circle class="flake" cx="11" cy="105" r="2"/><circle class="flake" cx="158" cy="78" r="1.6"/><circle class="flake" cx="253" cy="59" r="1.2"/><circle class="flake" cx="357" cy="119" r="1.6"/><circle class="flake" cx="202" cy="40" r="1.2"/><circle class="flake" cx="43" cy="44" r="1.6"/><circle class="flake" cx="201" cy="84" r="2"/><circle class="flake" cx="10" cy="114" r="2"/><circle class="flake" cx="152" cy="84" r="1.2"/><circle class="flake" cx="318" cy="39" r="2"/><circle class="flake" cx="363" cy="85" r="1.6"/></svg>
-</header>
+<section class="scene" id="scene" aria-label="오두막 책상 위의 카드">
+  <svg class="room" viewBox="0 0 400 820" preserveAspectRatio="xMidYMid meet">
+    <defs><clipPath id="glass"><rect x="70" y="248" width="260" height="220"/></clipPath></defs>
+    <rect class="wall" x="-600" y="-800" width="1600" height="1440"/>
+    <g><line class="plank" x1="-560" y1="-800" x2="-560" y2="640"/><line class="plank" x1="-520" y1="-800" x2="-520" y2="640"/><line class="plank" x1="-480" y1="-800" x2="-480" y2="640"/><line class="plank" x1="-440" y1="-800" x2="-440" y2="640"/><line class="plank" x1="-400" y1="-800" x2="-400" y2="640"/><line class="plank" x1="-360" y1="-800" x2="-360" y2="640"/><line class="plank" x1="-320" y1="-800" x2="-320" y2="640"/><line class="plank" x1="-280" y1="-800" x2="-280" y2="640"/><line class="plank" x1="-240" y1="-800" x2="-240" y2="640"/><line class="plank" x1="-200" y1="-800" x2="-200" y2="640"/><line class="plank" x1="-160" y1="-800" x2="-160" y2="640"/><line class="plank" x1="-120" y1="-800" x2="-120" y2="640"/><line class="plank" x1="-80" y1="-800" x2="-80" y2="640"/><line class="plank" x1="-40" y1="-800" x2="-40" y2="640"/><line class="plank" x1="0" y1="-800" x2="0" y2="640"/><line class="plank" x1="40" y1="-800" x2="40" y2="640"/><line class="plank" x1="80" y1="-800" x2="80" y2="640"/><line class="plank" x1="120" y1="-800" x2="120" y2="640"/><line class="plank" x1="160" y1="-800" x2="160" y2="640"/><line class="plank" x1="200" y1="-800" x2="200" y2="640"/><line class="plank" x1="240" y1="-800" x2="240" y2="640"/><line class="plank" x1="280" y1="-800" x2="280" y2="640"/><line class="plank" x1="320" y1="-800" x2="320" y2="640"/><line class="plank" x1="360" y1="-800" x2="360" y2="640"/><line class="plank" x1="400" y1="-800" x2="400" y2="640"/><line class="plank" x1="440" y1="-800" x2="440" y2="640"/><line class="plank" x1="480" y1="-800" x2="480" y2="640"/><line class="plank" x1="520" y1="-800" x2="520" y2="640"/><line class="plank" x1="560" y1="-800" x2="560" y2="640"/><line class="plank" x1="600" y1="-800" x2="600" y2="640"/><line class="plank" x1="640" y1="-800" x2="640" y2="640"/><line class="plank" x1="680" y1="-800" x2="680" y2="640"/><line class="plank" x1="720" y1="-800" x2="720" y2="640"/><line class="plank" x1="760" y1="-800" x2="760" y2="640"/><line class="plank" x1="800" y1="-800" x2="800" y2="640"/><line class="plank" x1="840" y1="-800" x2="840" y2="640"/><line class="plank" x1="880" y1="-800" x2="880" y2="640"/><line class="plank" x1="920" y1="-800" x2="920" y2="640"/></g>
+    <text class="s-eyebrow" x="200" y="118" text-anchor="middle">SEASON 2026–27</text>
+    <text class="s-greet" x="200" y="168" text-anchor="middle">Season's Greetings</text>
+    <text class="s-title" x="200" y="206" text-anchor="middle">연말 잘 보내고 계신가요!</text>
 
-<div class="wrap">
+    <rect class="frame" x="58" y="236" width="284" height="244"/>
+    <g clip-path="url(#glass)">
+      <rect class="sky" x="70" y="248" width="260" height="220"/>
+      <circle class="moon" cx="292" cy="284" r="13"/>
+      <rect class="trunk" x="57.8" y="444.8" width="4.5" height="7.2"/><polygon class="t-light" points="60.0,419.6 41.4,444.8 78.6,444.8"/><polygon class="t-light" points="60.0,402.2 45.5,427.4 74.5,427.4"/><polygon class="t-light" points="60.0,384.9 49.6,410.0 70.4,410.0"/><rect class="trunk" x="76.8" y="443.1" width="5.5" height="8.9"/><polygon class="t-light" points="79.5,412.0 56.6,443.1 102.5,443.1"/><polygon class="t-light" points="79.5,390.5 61.6,421.6 97.4,421.6"/><polygon class="t-light" points="79.5,369.1 66.7,400.2 92.4,400.2"/><rect class="trunk" x="95.1" y="444.6" width="4.6" height="7.4"/><polygon class="t-light" points="97.4,418.8 78.3,444.6 116.4,444.6"/><polygon class="t-light" points="97.4,401.0 82.5,426.8 112.2,426.8"/><polygon class="t-light" points="97.4,383.1 86.7,409.0 108.0,409.0"/><rect class="trunk" x="114.7" y="442.5" width="5.9" height="9.5"/><polygon class="t-light" points="117.7,409.2 93.1,442.5 142.3,442.5"/><polygon class="t-light" points="117.7,386.2 98.5,419.5 136.9,419.5"/><polygon class="t-light" points="117.7,363.3 103.9,396.5 131.4,396.5"/><rect class="trunk" x="133.2" y="443.6" width="5.2" height="8.4"/><polygon class="t-light" points="135.8,414.1 114.0,443.6 157.5,443.6"/><polygon class="t-light" points="135.8,393.8 118.8,423.2 152.8,423.2"/><polygon class="t-light" points="135.8,373.4 123.6,402.9 148.0,402.9"/><rect class="trunk" x="149.6" y="445.4" width="4.1" height="6.6"/><polygon class="t-light" points="151.7,422.2 134.6,445.4 168.8,445.4"/><polygon class="t-light" points="151.7,406.3 138.4,429.4 165.0,429.4"/><polygon class="t-light" points="151.7,390.3 142.1,413.4 161.2,413.4"/><rect class="trunk" x="165.9" y="443.3" width="5.4" height="8.7"/><polygon class="t-light" points="168.6,412.8 146.2,443.3 191.1,443.3"/><polygon class="t-light" points="168.6,391.8 151.1,422.3 186.2,422.3"/><polygon class="t-light" points="168.6,370.7 156.1,401.2 181.2,401.2"/><rect class="trunk" x="180.3" y="442.5" width="5.9" height="9.5"/><polygon class="t-light" points="183.2,409.4 158.8,442.5 207.6,442.5"/><polygon class="t-light" points="183.2,386.6 164.1,419.7 202.3,419.7"/><polygon class="t-light" points="183.2,363.7 169.5,396.8 196.9,396.8"/><rect class="trunk" x="196.8" y="444.6" width="4.6" height="7.4"/><polygon class="t-light" points="199.1,418.5 179.8,444.6 218.3,444.6"/><polygon class="t-light" points="199.1,400.6 184.1,426.6 214.0,426.6"/><polygon class="t-light" points="199.1,382.6 188.3,408.6 209.8,408.6"/><rect class="trunk" x="210.2" y="441.8" width="6.3" height="10.2"/><polygon class="t-light" points="213.4,406.1 187.1,441.8 239.7,441.8"/><polygon class="t-light" points="213.4,381.5 192.9,417.2 233.9,417.2"/><polygon class="t-light" points="213.4,356.9 198.7,392.6 228.1,392.6"/><rect class="trunk" x="230.3" y="442.2" width="6.0" height="9.8"/><polygon class="t-light" points="233.3,408.1 208.1,442.2 258.5,442.2"/><polygon class="t-light" points="233.3,384.6 213.7,418.7 253.0,418.7"/><polygon class="t-light" points="233.3,361.0 219.2,395.1 247.4,395.1"/><rect class="trunk" x="250.2" y="445.3" width="4.2" height="6.7"/><polygon class="t-light" points="252.2,421.7 234.9,445.3 269.6,445.3"/><polygon class="t-light" points="252.2,405.5 238.7,429.0 265.8,429.0"/><polygon class="t-light" points="252.2,389.3 242.5,412.8 262.0,412.8"/><rect class="trunk" x="266.3" y="443.6" width="5.2" height="8.4"/><polygon class="t-light" points="268.9,414.2 247.2,443.6 290.5,443.6"/><polygon class="t-light" points="268.9,394.0 252.0,423.3 285.8,423.3"/><polygon class="t-light" points="268.9,373.7 256.7,403.1 281.0,403.1"/><rect class="trunk" x="280.7" y="442.0" width="6.2" height="10.0"/><polygon class="t-light" points="283.8,406.9 257.9,442.0 309.7,442.0"/><polygon class="t-light" points="283.8,382.6 263.6,417.7 304.0,417.7"/><polygon class="t-light" points="283.8,358.4 269.3,393.5 298.3,393.5"/><rect class="trunk" x="298.5" y="444.8" width="4.4" height="7.2"/><polygon class="t-light" points="300.7,419.8 282.3,444.8 319.2,444.8"/><polygon class="t-light" points="300.7,402.5 286.3,427.5 315.2,427.5"/><polygon class="t-light" points="300.7,385.2 290.4,410.2 311.1,410.2"/><rect class="trunk" x="319.1" y="445.0" width="4.4" height="7.0"/><polygon class="t-light" points="321.3,420.3 303.1,445.0 339.5,445.0"/><polygon class="t-light" points="321.3,403.2 307.1,427.9 335.5,427.9"/><polygon class="t-light" points="321.3,386.2 311.1,410.9 331.5,410.9"/><rect class="trunk" x="340.2" y="443.8" width="5.1" height="8.2"/><polygon class="t-light" points="342.7,415.0 321.4,443.8 364.0,443.8"/><polygon class="t-light" points="342.7,395.1 326.1,423.9 359.3,423.9"/><polygon class="t-light" points="342.7,375.2 330.8,404.0 354.6,404.0"/>
+      <rect class="snowground" x="70" y="448" width="260" height="20"/>
+      <rect class="wall-h" x="236" y="426" width="34" height="26"/><rect class="trunk" x="260" y="408" width="5" height="12"/><polygon class="roof" points="231,426 253,409 275,426"/><polyline class="tinsel" points="231,426 253,409 275,426"/><rect class="door" x="249" y="438" width="8" height="14"/><rect class="lamp" x="240" y="432" width="6" height="6"/>
+      <rect class="trunk" x="61.2" y="460.9" width="5.6" height="9.1"/><polygon class="t-dark" points="64.0,429.3 40.6,460.9 87.4,460.9"/><polygon class="t-dark" points="64.0,407.4 45.8,439.1 82.2,439.1"/><polygon class="t-dark" points="64.0,385.5 50.9,417.2 77.1,417.2"/><rect class="trunk" x="83.3" y="461.8" width="5.1" height="8.2"/><polygon class="t-mid" points="85.8,433.1 64.6,461.8 107.1,461.8"/><polygon class="t-mid" points="85.8,413.2 69.3,442.0 102.4,442.0"/><polygon class="t-mid" points="85.8,393.4 74.0,422.1 97.7,422.1"/><rect class="trunk" x="99.5" y="458.1" width="7.4" height="11.9"/><polygon class="t-dark" points="103.2,416.6 72.5,458.1 133.9,458.1"/><polygon class="t-dark" points="103.2,387.9 79.3,429.4 127.1,429.4"/><polygon class="t-dark" points="103.2,359.2 86.0,400.7 120.4,400.7"/><rect class="trunk" x="119.0" y="458.6" width="7.1" height="11.4"/><polygon class="t-mid" points="122.6,418.6 93.1,458.6 152.1,458.6"/><polygon class="t-mid" points="122.6,391.1 99.6,431.0 145.6,431.0"/><polygon class="t-mid" points="122.6,363.5 106.1,403.4 139.1,403.4"/><rect class="trunk" x="137.8" y="457.6" width="7.7" height="12.4"/><polygon class="t-dark" points="141.7,414.1 109.5,457.6 173.8,457.6"/><polygon class="t-dark" points="141.7,384.0 116.6,427.5 166.7,427.5"/><polygon class="t-dark" points="141.7,354.0 123.7,397.5 159.6,397.5"/><rect class="trunk" x="164.1" y="458.7" width="7.0" height="11.3"/><polygon class="t-mid" points="167.6,419.3 138.5,458.7 196.7,458.7"/><polygon class="t-mid" points="167.6,392.0 144.9,431.5 190.3,431.5"/><polygon class="t-mid" points="167.6,364.8 151.3,404.2 183.9,404.2"/><rect class="trunk" x="189.0" y="459.7" width="6.4" height="10.3"/><polygon class="t-dark" points="192.2,423.5 165.5,459.7 218.9,459.7"/><polygon class="t-dark" points="192.2,398.5 171.4,434.7 213.0,434.7"/><polygon class="t-dark" points="192.2,373.5 177.3,409.7 207.2,409.7"/><rect class="trunk" x="214.1" y="462.1" width="4.9" height="7.9"/><polygon class="t-mid" points="216.5,434.6 196.2,462.1 236.8,462.1"/><polygon class="t-mid" points="216.5,415.6 200.7,443.1 232.4,443.1"/><polygon class="t-mid" points="216.5,396.6 205.1,424.1 227.9,424.1"/><rect class="trunk" x="298.7" y="458.3" width="7.2" height="11.7"/><polygon class="t-dark" points="302.3,417.5 272.1,458.3 332.4,458.3"/><polygon class="t-dark" points="302.3,389.3 278.8,430.1 325.8,430.1"/><polygon class="t-dark" points="302.3,361.1 285.4,401.9 319.2,401.9"/><rect class="trunk" x="317.5" y="457.8" width="7.6" height="12.2"/><polygon class="t-mid" points="321.3,415.2 289.8,457.8 352.8,457.8"/><polygon class="t-mid" points="321.3,385.7 296.7,428.4 345.8,428.4"/><polygon class="t-mid" points="321.3,356.3 303.7,398.9 338.9,398.9"/>
+      <g id="snow"></g>
+    </g>
+    <rect class="frame" x="197" y="248" width="6" height="220"/>
+    <rect class="frame" x="70" y="355" width="260" height="6"/>
+    <rect class="sill" x="46" y="478" width="308" height="14"/>
+    <path class="garland" d="M52,232 Q70,252 89,232 Q107,252 126,232 Q144,252 163,232 Q181,252 200,232 Q218,252 237,232 Q255,252 274,232 Q292,252 311,232 Q329,252 348,232"/>
+    <circle class="berry" cx="70" cy="242" r="3.4"/><circle class="berry" cx="107" cy="242" r="3.4"/><circle class="berry" cx="144" cy="242" r="3.4"/><circle class="berry" cx="181" cy="242" r="3.4"/><circle class="berry" cx="218" cy="242" r="3.4"/><circle class="berry" cx="255" cy="242" r="3.4"/><circle class="berry" cx="292" cy="242" r="3.4"/><circle class="berry" cx="329" cy="242" r="3.4"/>
+
+    <rect class="desk-top" x="-600" y="640" width="1600" height="36"/>
+    <rect class="desk-front" x="-600" y="676" width="1600" height="900"/>
+    <rect class="drawer" x="140" y="694" width="120" height="40"/>
+    <circle class="berry" cx="200" cy="714" r="4"/>
+
+    <g class="candle">
+      <rect class="holder" x="60" y="632" width="44" height="8"/>
+      <rect class="wax" x="74" y="580" width="16" height="52"/>
+      <g class="flame"><path class="flame-out" d="M82,552 C92,566 90,578 82,580 C74,578 72,566 82,552Z"/><path class="flame-in" d="M82,564 C86,570 85,576 82,577 C79,576 78,570 82,564Z"/></g>
+    </g>
+    <g class="pot-tree">
+      <polygon class="t-dark" points="328,548 310,574 346,574"/><polygon class="t-dark" points="328,560 306,590 350,590"/><polygon class="t-dark" points="328,574 302,608 354,608"/>
+      <polygon class="star" points="328,540 330,546 336,546 331,550 333,556 328,552 323,556 325,550 320,546 326,546"/>
+      <polygon class="pot" points="312,608 344,608 340,640 316,640"/>
+    </g>
+
+    <g id="card" class="card-btn" role="button" tabindex="0" aria-label="카드 열기">
+      <g class="card-body">
+        <rect class="card-hit" x="-64" y="-152" width="128" height="166"/>
+        <rect class="card-ring" x="-60" y="-148" width="120" height="158"/>
+        <rect class="card-shadow" x="-48" y="-134" width="104" height="140"/>
+        <rect class="card-face" x="-52" y="-138" width="104" height="140"/>
+        <rect class="card-inner" x="-44" y="-130" width="88" height="124"/>
+        <use href="#tree" x="-11" y="-114" width="22" height="30" class="mini"/>
+        <text class="card-for" x="0" y="-48" text-anchor="middle">For you</text>
+        <circle class="seal" cx="0" cy="-26" r="7"/>
+      </g>
+    </g>
+    <text class="s-hint" id="hint" x="200" y="770" text-anchor="middle">카드를 눌러 열어 보세요</text>
+  </svg>
+</section>
+
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="영상편지" aria-hidden="true">
+  <div class="stage-inner">
+    <div class="screen" id="screen"><div id="player"></div></div>
+    <p class="stage-cap" id="stageCap"></p>
+    <button type="button" class="skip" id="skip">건너뛰고 주소 남기기 →</button>
+  </div>
+</div>
+
+<div class="wrap letter" id="letter" hidden>
   <section class="intro">
-    <h1 class="display" id="title">연말 잘 보내고 계신가요!</h1>
     <p class="body-lg" id="lead"></p>
+    <button type="button" class="replay" id="replay">영상 다시 보기</button>
   </section>
-
-  <div id="video" class="video"></div>
 
   <main class="card">
     <form id="form" novalidate>
@@ -304,45 +419,89 @@
   $('foot').textContent = 'December 2026 · Austin, Texas · ' + me;
   if (BOOT.to && !/\s/.test(BOOT.to) && BOOT.to.length >= 3) $('nameKo').value = BOOT.to;
 
-  // ───── 영상 ─────
-  var v = $('video');
-  v.className = 'video ' + (BOOT.vertical ? 'v' : 'h');
-  var frame = document.createElement('div');
-  frame.className = 'frame';
-  v.appendChild(frame);
+
+  // ───── 카드 → 영상 → 주소 ─────
   var ytId = (BOOT.video.match(/youtube\.com\/embed\/([\w-]{11})/) || [])[1];
-  function makePlayer(src){
-    var f = document.createElement('iframe');
-    f.src = src;
-    f.title = meI + '의 영상편지';
-    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
-    f.setAttribute('allowfullscreen', '');
-    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    return f;
-  }
+  var stage = $('stage'), screen = $('screen'), card = $('card');
+  var yt = null, ytReady = false, wantPlay = false, opened = false;
+  screen.className = 'screen ' + (BOOT.vertical ? 'v' : 'h');
+  $('stageCap').textContent = meI + '의 영상편지';
+
+  // 창밖 눈
+  (function(){
+    var g = $('snow'), NS = 'http://www.w3.org/2000/svg';
+    for (var i = 0; i < 70; i++) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', (60 + Math.random() * 280).toFixed(1));
+      c.setAttribute('cy', (240 + Math.random() * 10).toFixed(1));
+      c.setAttribute('r', (0.8 + Math.random() * 1.8).toFixed(1));
+      c.setAttribute('class', 'flake-s');
+      c.style.setProperty('--dx', ((Math.random() - .5) * 40).toFixed(0) + 'px');
+      c.style.animationDuration = (6 + Math.random() * 8).toFixed(1) + 's';
+      c.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
+      g.appendChild(c);
+    }
+  })();
+
   if (ytId) {
-    // 처음엔 썸네일 + 작은 재생 버튼만 보여 주고, 누르면 컨트롤 없이 바로 재생
-    var poster = document.createElement('button');
-    poster.type = 'button';
-    poster.className = 'poster';
-    poster.setAttribute('aria-label', meI + '의 영상편지 재생');
-    poster.innerHTML = '<img alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg">' +
-                       '<span class="play"><svg viewBox="0 0 20 22"><polygon points="0,0 20,11 0,22"/></svg></span>';
-    poster.addEventListener('click', function(){
-      frame.replaceChild(makePlayer('https://www.youtube.com/embed/' + ytId +
-        '?autoplay=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&fs=0&disablekb=1'), poster);
-    });
-    frame.appendChild(poster);
+    window.onYouTubeIframeAPIReady = function(){
+      yt = new YT.Player('player', {
+        videoId: ytId,
+        playerVars: { controls: 0, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, disablekb: 1, origin: location.origin },
+        events: {
+          onReady: function(){ ytReady = true; if (wantPlay) yt.playVideo(); },
+          onStateChange: function(e){ if (e.data === YT.PlayerState.ENDED) toLetter(); },
+          onError: function(){ $('skip').classList.add('loud'); $('skip').textContent = '주소 남기러 가기 →'; }
+        }
+      });
+    };
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.onerror = function(){ $('skip').classList.add('loud'); };
+    document.head.appendChild(tag);
   } else if (BOOT.video) {
-    var f = makePlayer(BOOT.video);
-    frame.appendChild(f);
-  } else {
-    frame.innerHTML = '<div class="ph"><svg class="mini"><use href="#tree"/></svg><span>영상 편지 준비 중</span></div>';
+    $('skip').textContent = '다 봤어요, 주소 남기기 →';
+    $('skip').classList.add('loud');
   }
-  var cap = document.createElement('div');
-  cap.className = 'caption';
-  cap.textContent = meI + '의 영상편지';
-  v.appendChild(cap);
+
+  function openStage(){
+    if (!BOOT.video) { toLetter(); return; }
+    card.classList.add('lift');
+    stage.classList.add('open'); stage.setAttribute('aria-hidden', 'false');
+    if (ytId) {
+      if (ytReady) yt.playVideo(); else wantPlay = true;     // 탭한 순간 재생해야 휴대폰에서도 소리와 함께 재생돼요
+    } else if (!screen.querySelector('iframe')) {
+      var f = document.createElement('iframe');
+      f.src = BOOT.video; f.title = meI + '의 영상편지';
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      screen.replaceChild(f, $('player'));
+    }
+    setTimeout(function(){ $('skip').focus({ preventScroll: true }); }, 50);
+  }
+  function closeStage(){
+    wantPlay = false;
+    if (yt && ytReady && yt.pauseVideo) { try { yt.pauseVideo(); } catch (e) {} }
+    stage.classList.remove('open'); stage.setAttribute('aria-hidden', 'true');
+    card.classList.remove('lift');
+  }
+  function toLetter(){
+    closeStage();
+    opened = true;
+    card.classList.add('opened');
+    $('hint').textContent = '아래로 내려 주소를 남겨 주세요 ↓';
+    var letter = $('letter');
+    letter.hidden = false;
+    setTimeout(function(){ letter.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+  }
+  card.addEventListener('click', openStage);
+  card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStage(); } });
+  $('skip').addEventListener('click', toLetter);
+  $('replay').addEventListener('click', function(){
+    if (ytId && yt && ytReady) { try { yt.seekTo(0); } catch (e) {} }
+    openStage();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && stage.classList.contains('open')) toLetter(); });
 
   // ───── 주소 검색 (카카오 우편번호) ─────
   function PC(){ return (window.kakao && kakao.Postcode) || (window.daum && daum.Postcode) || null; }
