@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>디자인 미리보기 · UI UX Pro Max 조합</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Gowun+Batang:wght@400;700&family=Cormorant+Infant:ital,wght@0,500;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 1번 조합: 필름 사진첩 (Vintage Analog) */
+    --bg:#f4ebdd; --paper:#fbf7ef; --ink:#2b2622; --muted:#6e625a; --sepia:#b88a5e; --rule:#dccbb4;
+    --teal:#3f6f70; --teal-ink:#fbf7ef; --pink:#e3a9ae; --night:#141210;
+    --script:"Great Vibes",cursive; --latin:"Cormorant Infant",Georgia,serif; --ko:"Gowun Batang",serif;
+    --soft:0 1px 2px rgba(43,38,34,.14), 0 14px 26px -14px rgba(43,38,34,.45);
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:#e6e1d8; color:var(--ink); font-family:var(--ko); -webkit-font-smoothing:antialiased}
+  .page{max-width:1500px; margin:0 auto; padding:48px 28px 80px}
+  h1.top{font-family:var(--ko); font-weight:700; font-size:26px; margin:0 0 6px}
+  .sub{color:#5f5a52; margin:0 0 28px; font-size:15px; line-height:1.6}
+  h2.sec{font-family:var(--ko); font-weight:700; font-size:20px; margin:56px 0 18px}
+
+  /* ── 조합 보드 ── */
+  .combos{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px}
+  .combo{background:#fff; border-radius:14px; padding:22px; border:1px solid #d9d3c8; position:relative}
+  .combo.pick{border:2px solid #3f6f70}
+  .badge{position:absolute; top:16px; right:16px; font-size:12px; font-weight:700; color:#fff; background:#3f6f70; padding:4px 10px; border-radius:999px}
+  .combo h3{margin:0 0 4px; font-size:18px} .combo .from{font-size:13px; color:#6e6a62; margin:0 0 14px; line-height:1.5}
+  .sample{border-radius:10px; padding:20px 18px; margin-bottom:14px}
+  .sample .g{font-size:40px; line-height:1}
+  .sample .k{font-family:var(--ko); font-size:17px; margin-top:8px}
+  .sample .l{font-size:17px; margin-top:4px}
+  .sw{display:flex; gap:6px; margin-bottom:12px} .sw i{flex:1; height:30px; border-radius:6px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .combo dl{margin:0; font-size:13.5px; line-height:1.55} .combo dt{font-weight:700; margin-top:8px} .combo dd{margin:0; color:#55514a}
+
+  /* ── 휴대폰 프레임 ── */
+  .phones{display:flex; flex-wrap:wrap; gap:26px}
+  .ph{width:360px} .ph .cap{font-size:14px; font-weight:700; margin:0 0 10px; color:#3a3631}
+  .screen{position:relative; width:360px; height:740px; border-radius:34px; overflow:hidden; background:var(--bg);
+    box-shadow:0 0 0 10px #1d1b19, 0 24px 48px -16px rgba(0,0,0,.5)}
+  .grain::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.09; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+
+  /* 공통 요소 (1번 조합) */
+  .greet{font-family:var(--script); font-size:54px; line-height:.95; text-align:center; margin:0; color:var(--ink)}
+  .kt{font-family:var(--ko); font-size:19px; text-align:center; margin:10px 0 0; color:var(--ink)}
+  .polaroid{position:absolute; background:var(--paper); padding:10px 10px 44px; box-shadow:var(--soft)}
+  .polaroid img{display:block; width:100%; height:100%; object-fit:cover; filter:sepia(.18) saturate(.85) contrast(.96)}
+  .polaroid .hand{position:absolute; left:0; right:0; bottom:9px; text-align:center; font-family:var(--script); font-size:24px; color:#4a4038}
+  .flake{position:absolute; border-radius:50%; background:#fbf7ef; opacity:.9}
+  .tarot{position:absolute; width:112px; height:156px; background:var(--paper); box-shadow:var(--soft); border-radius:6px}
+  .tarot::before{content:""; position:absolute; inset:7px; border:1px solid var(--teal); border-radius:3px}
+  .tarot::after{content:""; position:absolute; inset:11px; border:1px dashed #c9b79f; border-radius:2px}
+  .tarot .tree{position:absolute; left:50%; top:24px; width:20px; height:28px; margin-left:-10px}
+  .tarot .for{position:absolute; left:0; right:0; top:62px; text-align:center; font-family:var(--script); font-size:26px; color:var(--ink)}
+  .tarot .seal{position:absolute; left:50%; bottom:20px; width:18px; height:18px; margin-left:-9px; border-radius:50%; background:var(--pink); box-shadow:inset 0 0 0 3px #d6939a}
+  .hint{position:absolute; left:0; right:0; text-align:center; font-family:var(--ko); font-size:13.5px; color:var(--muted)}
+  .eyebrowless{height:1px}
+
+  /* 영상 화면 */
+  .stage{background:#0b0a09}
+  .stage .bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 60%; filter:sepia(.25)}
+  .stage .dim{position:absolute; inset:0; background:rgba(12,10,8,.7)}
+  .film{position:absolute; left:14px; right:14px; top:92px; background:#111; padding:16px 0; border-radius:4px}
+  .film::before,.film::after{content:""; position:absolute; left:6px; right:6px; height:8px;
+    background:repeating-linear-gradient(90deg, #e9e2d4 0 9px, transparent 9px 18px); border-radius:2px; opacity:.85}
+  .film::before{top:4px} .film::after{bottom:4px}
+  .film .vid{aspect-ratio:16/9; margin:0 10px; background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Snowy_Hervanta_evening_(5283086813).jpg?width=700") center/cover; position:relative}
+  .film .vid::after{content:""; position:absolute; left:50%; top:50%; width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:rgba(251,247,239,.92)}
+  .film .vid::before{content:""; position:absolute; left:50%; top:50%; z-index:1; margin:-9px 0 0 -5px; border-left:15px solid #2b2622; border-top:9px solid transparent; border-bottom:9px solid transparent}
+  .stage .cap2{position:absolute; left:0; right:0; top:332px; text-align:center; font-family:var(--script); font-size:30px; color:#f1e7d6}
+  .stage .skip{position:absolute; left:0; right:0; top:384px; text-align:center; font-family:var(--ko); font-size:14.5px; color:#f1e7d6}
+  .stage .skip span{border-bottom:1px solid currentColor; padding-bottom:3px}
+
+  /* 편지 + 주소란 */
+  .scroll{position:absolute; inset:0; padding:28px 24px; overflow:hidden}
+  .lead{font-family:var(--ko); font-size:19.5px; line-height:1.75; margin:0 0 16px; word-break:keep-all}
+  .btn-o{display:inline-flex; align-items:center; height:44px; padding:0 16px; border:1px solid var(--teal); color:var(--teal); border-radius:999px; font-weight:700; font-size:14px}
+  .divider{height:0; border-top:1px dashed var(--sepia); margin:30px 0 26px; opacity:.7}
+  .h2{font-family:var(--ko); font-weight:700; font-size:21px; margin:0 0 6px}
+  .note{font-size:13.5px; color:var(--muted); line-height:1.6; margin:0 0 24px}
+  .lab{font-weight:700; font-size:14.5px; margin:0 0 8px} .lab small{display:block; font-weight:400; font-size:13px; color:var(--muted); margin-top:2px}
+  .inp{height:52px; border-radius:12px; background:var(--paper); border:1px solid #d9c8b0; display:flex; align-items:center; padding:0 16px; font-size:16.5px; color:#8a7f73; margin-bottom:22px}
+  .inp.filled{color:var(--ink)} .inp.focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(63,111,112,.16); color:var(--ink)}
+  .inp .ic{width:17px; height:17px; margin-right:10px; stroke:var(--teal); fill:none; stroke-width:1.8}
+  .picked{border-radius:12px; background:rgba(63,111,112,.08); border:1px solid rgba(63,111,112,.3); padding:13px 15px; font-size:14.5px; line-height:1.55; margin-bottom:8px}
+  .picked b{color:var(--teal)} .picked .en{color:var(--muted); font-size:12.5px}
+  .link{color:var(--teal); font-weight:700; font-size:13.5px; margin:0 0 22px; display:block}
+  .env{position:relative; background:var(--paper); border:1px solid #e2d4bf; border-radius:8px; padding:16px 16px 18px; margin-bottom:22px;
+    background-image:repeating-linear-gradient(135deg,#c2453d 0 10px,var(--paper) 10px 20px,#2f5fa7 20px 30px,var(--paper) 30px 40px); background-size:100% 6px; background-repeat:no-repeat}
+  .env .t{font-size:10px; letter-spacing:.18em; color:#7b7486; font-family:system-ui} .env .st{position:absolute; right:12px; top:14px; width:36px; height:44px; border:2px dashed #d9b46a; border-radius:3px}
+  .env pre{margin:18px 0 0 4px; font-family:"Courier New",monospace; font-size:12.5px; line-height:1.55}
+  .cta{height:54px; border-radius:999px; background:var(--teal); color:var(--teal-ink); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px}
+  .ta{height:96px; align-items:flex-start; padding-top:14px}
+
+  /* 완료 */
+  .done{position:absolute; left:24px; right:24px; top:300px; text-align:center}
+  .done .g2{font-family:var(--script); font-size:46px; line-height:1}
+  .done p{font-size:15.5px; line-height:1.7; margin:14px 0 0; word-break:keep-all}
+
+  .foot{margin-top:46px; font-size:13px; color:#6e6a62; line-height:1.7}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tree" viewBox="0 0 30 40"><g fill="#3f6f70"><polygon points="15,0 4,14 26,14"/><polygon points="15,7 1,24 29,24"/><polygon points="15,15 0,34 30,34"/></g><rect fill="#b88a5e" x="12" y="34" width="6" height="6"/></symbol>
+</svg>
+<div class="page">
+  <h1 class="top">UI UX Pro Max 추천 조합 세 가지</h1>
+  <p class="sub">스킬의 스타일·글꼴·색 데이터에서 “연말 인사, 개인적, 따뜻한 기억”에 맞는 항목을 골라 조합했어요. 한글은 정해 주신 Gowun Batang을 그대로 쓰고, 영문 서체와 색·스타일만 바꿨어요. 아직 실제 페이지에는 적용하지 않았어요.</p>
+
+  <div class="combos">
+    <div class="combo pick">
+      <span class="badge">추천</span>
+      <h3>1. 필름 사진첩</h3>
+      <p class="from">스타일 <b>Vintage Analog / Retro Film</b> · 글꼴 <b>Wedding/Romance</b> (Great Vibes + Cormorant Infant)</p>
+      <div class="sample" style="background:#f4ebdd">
+        <div class="g" style="font-family:'Great Vibes'">Season's Greetings</div>
+        <div class="k">연말 잘 보내고 계신가요!</div>
+        <div class="l" style="font-family:'Cormorant Infant'">December 2026 · Austin, Texas</div>
+      </div>
+      <div class="sw"><i style="background:#f4ebdd"></i><i style="background:#fbf7ef"></i><i style="background:#b88a5e"></i><i style="background:#3f6f70"></i><i style="background:#e3a9ae"></i><i style="background:#2b2622"></i></div>
+      <dl><dt>느낌</dt><dd>바랜 크림색 종이, 폴라로이드 사진, 옅은 필름 입자. 한 해의 기억을 사진첩에 붙여 보내는 느낌.</dd>
+      <dt>왜 제일 나은가</dt><dd>이 카드는 '추억 + 영상편지'라서 사진을 폴라로이드로, 영상을 필름 프레임으로 보여 주면 내용과 형식이 맞아요. 지금 쓰는 Great Vibes도 그대로 살아요.</dd></dl>
+    </div>
+    <div class="combo">
+      <h3>2. 손으로 빚은 흙빛</h3>
+      <p class="from">스타일 <b>Nature Distilled</b> · 글꼴 <b>Editorial Classic</b> (Cormorant Garamond)</p>
+      <div class="sample" style="background:#f5f0e1">
+        <div class="g" style="font-family:'Cormorant Garamond'; font-style:italic; font-size:38px; color:#7a3e22">Season's Greetings</div>
+        <div class="k" style="color:#3b2a22">연말 잘 보내고 계신가요!</div>
+        <div class="l" style="font-family:'Cormorant Garamond'; color:#6b5446">December 2026 · Austin, Texas</div>
+      </div>
+      <div class="sw"><i style="background:#f5f0e1"></i><i style="background:#d4c4a8"></i><i style="background:#c67b5c"></i><i style="background:#6b7b3c"></i><i style="background:#b5651d"></i><i style="background:#3b2a22"></i></div>
+      <dl><dt>느낌</dt><dd>테라코타, 모래색, 올리브. 둥근 모서리와 부드러운 그림자로 손으로 만든 공예품 같은 따뜻함.</dd>
+      <dt>아쉬운 점</dt><dd>겨울·눈 사진과 색온도가 달라서, 사진 대신 질감 위주로 가야 어울려요.</dd></dl>
+    </div>
+    <div class="combo">
+      <h3>3. 촛불 켠 밤</h3>
+      <p class="from">스타일 <b>Dark Mode (OLED)</b> · 색 <b>Dark + warm accent</b> · 글꼴 <b>Classic Elegant</b> (Playfair Display)</p>
+      <div class="sample" style="background:#141210">
+        <div class="g" style="font-family:'Playfair Display'; font-style:italic; font-size:36px; color:#f1e7d6">Season's Greetings</div>
+        <div class="k" style="color:#f1e7d6">연말 잘 보내고 계신가요!</div>
+        <div class="l" style="font-family:'Playfair Display'; color:#d9a35c; font-size:15px">December 2026 · Austin, Texas</div>
+      </div>
+      <div class="sw"><i style="background:#141210"></i><i style="background:#221e1a"></i><i style="background:#d9a35c"></i><i style="background:#f1e7d6"></i><i style="background:#8c7b68"></i><i style="background:#3a332c"></i></div>
+      <dl><dt>느낌</dt><dd>처음부터 끝까지 깊은 밤. 금빛 촛불색 하나만 포인트로 쓰는 영화 같은 무드.</dd>
+      <dt>아쉬운 점</dt><dd>주소 입력처럼 글을 많이 읽고 쓰는 부분은 어두운 바탕에서 피로하고, 지금 페이지와 차이가 작아요.</dd></dl>
+    </div>
+  </div>
+
+  <h2 class="sec">1번 “필름 사진첩”으로 모든 화면을 다시 구성한 예시</h2>
+  <div class="phones">
+
+    <!-- 1. 첫 화면 -->
+    <div class="ph"><p class="cap">① 첫 화면</p>
+      <div class="screen grain">
+        <div style="position:absolute; left:0; right:0; top:52px">
+          <p class="greet">Season's<br>Greetings</p>
+          <p class="kt">연말 잘 보내고 계신가요!</p>
+        </div>
+        <div class="polaroid" style="left:42px; top:232px; width:276px; height:330px; transform:rotate(-2.2deg)">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=700" alt="">
+          <span class="flake" style="left:70px; top:60px; width:4px; height:4px"></span><span class="flake" style="left:150px; top:110px; width:3px; height:3px"></span>
+          <span class="flake" style="left:200px; top:40px; width:5px; height:5px"></span><span class="flake" style="left:110px; top:180px; width:3px; height:3px"></span>
+          <span class="flake" style="left:230px; top:200px; width:4px; height:4px"></span>
+          <span class="hand">the first snow, 2026</span>
+        </div>
+        <div class="tarot" style="left:198px; top:500px; transform:rotate(5deg)">
+          <svg class="tree"><use href="#tree"/></svg><span class="for">For you</span><span class="seal"></span>
+        </div>
+        <p class="hint" style="top:690px">카드를 눌러 열어 보세요</p>
+      </div>
+    </div>
+
+    <!-- 2. 카드 펼침 -->
+    <div class="ph"><p class="cap">② 카드를 누르면: 들림 → 펼침</p>
+      <div class="screen grain">
+        <div style="position:absolute; left:0; right:0; top:52px; opacity:.35">
+          <p class="greet">Season's<br>Greetings</p>
+        </div>
+        <div class="polaroid" style="left:42px; top:232px; width:276px; height:330px; transform:rotate(-2.2deg); opacity:.35">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=700" alt="">
+        </div>
+        <div style="position:absolute; left:60px; top:300px; width:240px; height:166px; display:flex; box-shadow:var(--soft)">
+          <div style="flex:1; background:#efe4d2; border-radius:6px 0 0 6px; box-shadow:inset -10px 0 14px -12px rgba(43,38,34,.35)"></div>
+          <div style="flex:1; background:var(--paper); border-radius:0 6px 6px 0; position:relative; display:grid; place-items:center">
+            <div style="position:absolute; inset:7px; border:1px solid var(--teal); border-radius:3px"></div>
+            <div style="font-family:var(--script); font-size:31px; line-height:1.05; text-align:center">Happy<br>2027</div>
+          </div>
+        </div>
+        <p class="hint" style="top:500px">속지가 커지며 영상으로 넘어가요</p>
+      </div>
+    </div>
+
+    <!-- 3. 영상 -->
+    <div class="ph"><p class="cap">③ 영상편지 (배경 D + 필름 프레임)</p>
+      <div class="screen stage">
+        <img class="bg" src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=700" alt="">
+        <div class="dim"></div>
+        <div class="film"><div class="vid"></div></div>
+        <div class="cap2">a letter from Yerim</div>
+        <div class="skip"><span>건너뛰고 주소 남기기 →</span></div>
+      </div>
+    </div>
+
+    <!-- 4. 편지 -->
+    <div class="ph"><p class="cap">④ 편지</p>
+      <div class="screen grain">
+        <div class="scroll">
+          <div class="polaroid" style="position:relative; width:270px; height:250px; margin:18px auto 30px; transform:rotate(1.6deg)">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Snowy_Hervanta_evening_(5283088757).jpg?width=700" alt="">
+            <span class="hand">for you, this winter</span>
+          </div>
+          <p class="lead">올 한 해를 마무리하며 저에게 소중한 당신께 연말카드를 보내드리려합니다. 아래 주소만 남겨주신 후 언젠가 찾아올 당신을 위한 카드를 기다려주세요.</p>
+          <span class="btn-o">영상 다시 보기</span>
+          <div class="divider"></div>
+          <p class="h2">받으실 주소를 알려 주세요</p>
+          <p class="note">주소는 카드를 보내는 데만 쓰고, 저만 볼 수 있는 곳에 저장돼요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 주소란 -->
+    <div class="ph"><p class="cap">⑤ 주소란</p>
+      <div class="screen grain">
+        <div class="scroll">
+          <p class="lab">이름 (한글)</p><div class="inp filled">이예림</div>
+          <p class="lab">영문 이름<small>봉투에 이렇게 적을게요</small></p><div class="inp filled">Yerim Lee</div>
+          <p class="lab">주소</p>
+          <div class="picked"><b>13529</b> 경기 성남시 분당구 판교역로 166<div class="en">166 Pangyoyeok-ro, Bundang-gu, Seongnam-si</div></div>
+          <span class="link">다른 주소로 다시 검색</span>
+          <p class="lab">상세주소<small>동 · 호수 · 층</small></p><div class="inp focus">101동 1203호</div>
+          <div class="env"><div class="t">AIR MAIL · 봉투 미리보기</div><div class="st"></div><pre>Yerim Lee
+101-dong 1203-ho, 166 Pangyoyeok-ro
+Bundang-gu, Seongnam-si 13529
+SOUTH KOREA</pre></div>
+          <div class="cta">주소 보내기</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. 완료 -->
+    <div class="ph"><p class="cap">⑥ 보낸 뒤</p>
+      <div class="screen grain">
+        <div class="polaroid" style="left:96px; top:92px; width:168px; height:180px; transform:rotate(-3deg)">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=400" alt="">
+        </div>
+        <div class="done">
+          <div class="g2">Thank you</div>
+          <p class="kt" style="font-weight:700; margin-top:14px">감사합니다!</p>
+          <p>미국에서 한국까지는 3주 정도 걸릴 수도 있어요. 따뜻한 연말 보내세요❤️💚</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">이 페이지는 미리보기용이라 움직이지 않아요. 적용하면 지금처럼 눈이 내리고(폴라로이드 사진 안에서), 카드 펼침 연출과 주소 검색·저장이 그대로 작동해요.<br>
+  Photographs: Tomwsulcer (CC0) · Miia Ranta (CC BY-SA 2.0) — via Wikimedia Commons</p>
+</div>
+</body>
+</html>
