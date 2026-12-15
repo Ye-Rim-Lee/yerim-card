@@ -384,14 +384,15 @@
     .hero-top{padding:calc(env(safe-area-inset-top) + 5svh) 20px 2.4svh}
     .hero-greet{color:var(--ink); font-size:clamp(52px, 14.5vw, 86px)}
     .hero-title{color:var(--ink)}
-    .hero-stage{--w:min(72vw, 300px, 40svh); position:relative; flex:1 1 auto; min-height:0; width:100%;
-      display:flex; align-items:center; justify-content:center; padding-bottom:22px}
+    .hero-stage{--w:min(78vw, 320px, 44svh); position:relative; flex:1 1 auto; min-height:0; width:100%;
+      display:flex; align-items:flex-start; justify-content:center; padding:2.5svh 0 22px}
     .hero-pol{width:var(--w); transform:rotate(-2.2deg)}
     .hero-pol .pol-img{aspect-ratio:.92}
+    .hero-pol .pol-hand{text-align:left; padding-left:16px}
     .hero-photo{position:absolute; inset:0}
     .snowfall,.snowfront{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
     .snowfall{z-index:1} .snowfront{z-index:2}
-    .hero .card3d{position:absolute; z-index:3; left:calc(50% + var(--w) / 2 - 82px); top:calc(50% - 11px + (var(--w) * 1.087 + 56px) / 2 - 104px);
+    .hero .card3d{position:absolute; z-index:3; left:calc(50% + var(--w) / 2 - 78px); top:calc(2.5svh + var(--w) * 1.087 + 56px - 118px);
       --mini-t:var(--teal); --berry:var(--sepia)}
     .card3d .face{width:112px; height:156px; border-radius:6px; background:#fbf7ef; color:var(--ink); transform:rotate(5deg); box-shadow:var(--soft)}
     .card3d .face::before{inset:7px; border:1px solid var(--teal); border-radius:3px}
@@ -668,7 +669,7 @@
     new IntersectionObserver(function(e){ var vis = e[0].isIntersecting; if (vis && !run) { run = true; last = 0; requestAnimationFrame(tick); } else if (!vis) run = false; }).observe(cv);
   }
   snowLayer($('snowfall'),  { max: 70,  per: 1300,  zMin: 0,  zMax: 1, r: [.5, 1.9], v: [.25, 1.0], a: [.35, .9] });
-  snowLayer($('snowfront'), { max: 6,   per: 14000, zMin: .7, zMax: 1, r: [2.4, 3.8], v: [1.2, 1.9], a: [.45, .75], soft: true });
+  snowLayer($('snowfront'), { max: 6,   per: 14000, zMin: .7, zMax: 1, r: [1.8, 2.6], v: [1.1, 1.7], a: [.75, .95] });
 
   if (ytId) {
     window.onYouTubeIframeAPIReady = function(){
