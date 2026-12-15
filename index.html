@@ -445,9 +445,11 @@
       btn.disabled = false; btn.textContent = '주소 보내기';
       return showErr('아직 주소를 받을 준비가 안 됐어요. 조금 뒤에 다시 와 주세요.');
     }
+    if ($('gotcha').value) {            // 자동 입력 봇이면 저장하지 않고 끝내기
+      $('form').style.display = 'none'; $('done').style.display = 'block'; return;
+    }
     var data = {
       _subject: '연말 카드 주소 · ' + nameKo,
-      _gotcha: $('gotcha').value,
       to: BOOT.to, nameKo: nameKo, nameEn: name, zonecode: state.zonecode,
       addressKo: addressKo,
       addressEn: envEn.split('\n').slice(1).join(', '),
