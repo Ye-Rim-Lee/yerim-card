@@ -15,20 +15,20 @@
   <meta property="og:image:alt" content="눈 내린 솔숲 위 Season's Greetings 인사">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#15130f">
+  <meta name="theme-color" content="#f4ebdd">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Gowun+Batang:wght@400;700&family=Cormorant+Infant:wght@500&display=swap" rel="stylesheet">
   <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
   <style>
     /* ── Pine & Paper 디자인 시스템 토큰 ── */
     :root{
-      --paper:#efe9e0; --paper-deep:#e2d9cb; --card:#f8f4ec;
-      --ink:#22261f; --ink-muted:#5f6158;
-      --pine:#2e5b44; --pine-deep:#1f3d2a; --sage:#8fae8c;
+      --paper:#f4ebdd; --paper-deep:#eadfcd; --card:#fbf7ef;
+      --ink:#2b2622; --ink-muted:#6e625a;
+      --pine:#3f6f70; --pine-deep:#1f3d2a; --sage:#8fae8c;
       --berry:#be241c; --on-berry:#faf6ec; --on-pine:#f3ecdc;
       --sky:#7cc4b8; --sky-pale:#cfe7e0;
-      --tinsel:#a9afb3; --rule:#d6cbb9; --border-strong:#7d7a6e; --focus:var(--ink);
+      --tinsel:#a9afb3; --rule:#dccbb4; --border-strong:#7d7a6e; --focus:var(--ink);
       --shadow-offset:4px 4px 0 #1f3d2a;
       --ease-out:cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1); --ease-drawer:cubic-bezier(0.32, 0.72, 0, 1);
       --night:#15130f; --night-2:#1e1b16; --cream:#f5efe3; --cream-muted:#c9c2b4;
@@ -367,6 +367,82 @@
     #form .btn-primary{border-radius:10px}
     .err{color:var(--berry)}
 
+    /* ═════ 필름 사진첩 (UI UX Pro Max: Vintage Analog · Wedding/Romance 글꼴) ═════ */
+    :root{--teal:#3f6f70; --sepia:#b88a5e; --pink:#e3a9ae; --latin:"Cormorant Infant",Georgia,serif;
+      --soft:0 1px 2px rgba(43,38,34,.14), 0 16px 30px -14px rgba(43,38,34,.45)}
+    body{background:#f4ebdd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .15 0 0 0 0 .13 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") repeat}
+    ::selection{background:var(--teal); color:#fbf7ef}
+
+    /* 폴라로이드 */
+    .polaroid{position:relative; margin:0; background:#fbf7ef; padding:10px 10px 46px; box-shadow:var(--soft)}
+    .pol-img{position:relative; overflow:hidden; background:#d9d2c6}
+    .pol-img img{display:block; width:100%; height:100%; object-fit:cover; filter:sepia(.14) saturate(.9) contrast(.97)}
+    .pol-hand{position:absolute; left:0; right:0; bottom:7px; text-align:center; font-family:var(--script); font-size:24px; line-height:1.3; color:#4a4038}
+
+    /* 첫 화면 */
+    .hero{background:transparent; color:var(--ink); min-height:600px; display:flex; flex-direction:column; align-items:center}
+    .hero-top{padding:calc(env(safe-area-inset-top) + 5svh) 20px 2.4svh}
+    .hero-greet{color:var(--ink); font-size:clamp(52px, 14.5vw, 86px)}
+    .hero-title{color:var(--ink)}
+    .hero-stage{--w:min(72vw, 300px, 40svh); position:relative; flex:1 1 auto; min-height:0; width:100%;
+      display:flex; align-items:center; justify-content:center; padding-bottom:22px}
+    .hero-pol{width:var(--w); transform:rotate(-2.2deg)}
+    .hero-pol .pol-img{aspect-ratio:.92}
+    .hero-photo{position:absolute; inset:0}
+    .snowfall,.snowfront{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+    .snowfall{z-index:1} .snowfront{z-index:2}
+    .hero .card3d{position:absolute; z-index:3; left:calc(50% + var(--w) / 2 - 82px); top:calc(50% - 11px + (var(--w) * 1.087 + 56px) / 2 - 104px);
+      --mini-t:var(--teal); --berry:var(--sepia)}
+    .card3d .face{width:112px; height:156px; border-radius:6px; background:#fbf7ef; color:var(--ink); transform:rotate(5deg); box-shadow:var(--soft)}
+    .card3d .face::before{inset:7px; border:1px solid var(--teal); border-radius:3px}
+    .card3d .face::after{inset:-8px; border:1.5px dashed var(--teal); border-radius:12px}
+    .card3d .tree{top:22px} .card3d .for{top:60px; font-size:26px}
+    .card3d .seal{bottom:20px; width:18px; height:18px; margin-left:-9px; background:var(--pink); box-shadow:inset 0 0 0 3px #d6939a}
+    @media (hover: hover) and (pointer: fine){ .card3d:hover .face{transform:rotate(3deg) translateY(-2px)} }
+    .card3d:focus-visible .face{transform:rotate(3deg) translateY(-2px); outline-color:var(--teal)}
+    .card3d:active .face{transform:rotate(5deg) scale(.97)}
+    .hero-hint{color:var(--ink-muted); font-family:var(--serif); font-size:14px; margin:0; padding-bottom:calc(env(safe-area-inset-bottom) + 3.2svh)}
+
+    /* 펼침 연출 */
+    .fold-inside{background:#fbf7ef; border-radius:0 6px 6px 0; box-shadow:var(--soft)}
+    .fold-inside::before{inset:7px; border:1px solid var(--teal); border-radius:3px}
+    .fold-msg{color:var(--ink)}
+    .fold-front{background:#fbf7ef; border-radius:6px; --mini-t:var(--teal); --berry:var(--sepia)}
+    .fold-front::before{inset:7px; border:1px solid var(--teal); border-radius:3px}
+    .fold-front .tree{top:22px} .fold-front .for{top:60px; font-size:26px}
+    .fold-front .seal{bottom:20px; width:18px; height:18px; margin-left:-9px; background:var(--pink); box-shadow:inset 0 0 0 3px #d6939a}
+    .fold-back{background:#efe4d2; border-radius:6px}
+    .morph{background:#fbf7ef}
+
+    /* 영상: 필름 프레임 */
+    .screen{position:relative; background:#111; padding:16px 10px; border-radius:4px; box-shadow:none}
+    .screen::before,.screen::after{content:""; position:absolute; left:6px; right:6px; height:8px; border-radius:2px; opacity:.85;
+      background:repeating-linear-gradient(90deg, #e9e2d4 0 9px, transparent 9px 18px)}
+    .screen::before{top:4px} .screen::after{bottom:4px}
+    .stage-cap{font-family:var(--script); font-size:30px; color:#f1e7d6; margin:18px 0 4px}
+
+    /* 편지 */
+    .letter-pol{width:min(76%, 300px); margin:4px auto 40px; transform:rotate(1.6deg)}
+    .letter-pol .pol-img{aspect-ratio:4/5} .letter-pol img{object-position:60% 30%}
+    .replay{border-radius:999px; border-color:var(--teal); color:var(--teal)}
+    main.card{border-top:1px dashed var(--sepia)}
+
+    /* 주소란 */
+    #form input,#form textarea,.addr-search{background:#fbf7ef; border-color:#d9c8b0}
+    @media (hover: hover) and (pointer: fine){ #form input:hover,#form textarea:hover,.addr-search:hover{border-color:#bfa888} }
+    #form input:focus,#form textarea:focus,.addr-search:focus-visible{border-color:var(--teal); box-shadow:0 0 0 3px rgba(63,111,112,.16)}
+    #picked{background:rgba(63,111,112,.08); border-color:rgba(63,111,112,.3)}
+    .envelope{background-color:#fbf7ef}
+    #form .btn-primary{background:var(--teal); border-color:var(--teal); color:#fbf7ef; border-radius:999px}
+    @media (hover: hover) and (pointer: fine){ #form .btn-primary:hover{background:#345d5e} }
+
+    /* 보낸 뒤 */
+    .done-pol{width:180px; margin:0 auto 26px; padding-bottom:26px; transform:rotate(-3deg)}
+    .done-pol .pol-img{aspect-ratio:4/5} .done-pol img{object-position:62% 45%}
+    .done-script{font-family:var(--script); font-size:46px; line-height:1; margin:0 0 8px; text-align:center; color:var(--ink)}
+
+    footer{background:#eadfcd}
+
     @media (prefers-reduced-motion: reduce){
       .enter,.hero-photo.enter{animation:none; opacity:1; transform:none}
       .card3d .face::after{animation:none} .snowfall,.snowfront{display:none}
@@ -387,23 +463,25 @@
 </svg>
 
 <header class="hero">
-
-  <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
   <div class="hero-top">
     <h1 class="hero-greet enter d2">Season's Greetings</h1>
     <p class="hero-title enter d3">연말 잘 보내고 계신가요!</p>
   </div>
-  <div class="hero-frame">
-  <img class="hero-photo enter" src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=1470"
-       alt="커튼이 드리운 창 너머로 눈 쌓인 나뭇가지가 보이는 저녁" fetchpriority="high">
-  </div>
-  <div class="hero-bottom enter d4">
+  <div class="hero-stage enter d3">
+    <figure class="polaroid hero-pol">
+      <div class="pol-img">
+        <img class="hero-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=900"
+             alt="커튼이 드리운 창 너머로 눈 쌓인 나뭇가지가 보이는 저녁" fetchpriority="high">
+        <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
+        <canvas class="snowfront" id="snowfront" aria-hidden="true"></canvas>
+      </div>
+      <figcaption class="pol-hand">the first snow, 2026</figcaption>
+    </figure>
     <button type="button" class="card3d" id="card" aria-label="카드 열기">
       <span class="face"><svg class="tree"><use href="#tree"/></svg><span class="for">For you</span><span class="seal"></span></span>
     </button>
-    <p class="hero-hint" id="hint">카드를 눌러 열어 보세요</p>
   </div>
-  <canvas class="snowfront" id="snowfront" aria-hidden="true"></canvas>
+  <p class="hero-hint enter d4" id="hint">카드를 눌러 열어 보세요</p>
 </header>
 
 <div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="영상편지" aria-hidden="true">
@@ -417,7 +495,7 @@
 </div>
 
 <div class="wrap letter" id="letter" hidden>
-  <img class="letter-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Snowy_Hervanta_evening_(5283088757).jpg?width=1400" alt="가로등 불빛에 물든, 눈 덮인 나뭇가지" loading="lazy">
+  <figure class="polaroid letter-pol"><div class="pol-img"><img src="photos/letter.jpg" alt="반짝이는 불빛과 장식으로 꾸민 커다란 크리스마스트리" loading="lazy"></div><figcaption class="pol-hand">for you, this winter</figcaption></figure>
   <p class="letter-lead" id="lead"></p>
   <button type="button" class="replay" id="replay">영상 다시 보기</button>
 
@@ -483,6 +561,8 @@
     </form>
 
     <div class="done" id="done">
+      <figure class="polaroid done-pol"><div class="pol-img"><img src="photos/done.jpg" alt="크리스마스트리 앞에서 웃고 있는 예림" loading="lazy"></div></figure>
+      <p class="done-script">Thank you</p>
       <h2 class="headline">감사합니다!</h2>
       <p>미국에서 한국까지는 3주 정도 걸릴 수도 있어요. 따뜻한 연말 보내세요❤️💚</p>
     </div>
@@ -491,8 +571,7 @@
 
 <footer>
   <p class="caption" id="foot"></p>
-  <p class="credits">Photographs: <a href="https://commons.wikimedia.org/wiki/File:View_of_window_and_curtain_with_outside_after_a_snowfall.JPG">Tomwsulcer</a> (CC0) ·
-    <a href="https://commons.wikimedia.org/wiki/File:Snowy_Hervanta_evening_(5283088757).jpg">Miia Ranta</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>) — via Wikimedia Commons</p>
+  <p class="credits">Window photograph: <a href="https://commons.wikimedia.org/wiki/File:View_of_window_and_curtain_with_outside_after_a_snowfall.JPG">Tomwsulcer</a> (CC0, Wikimedia Commons) · Other photographs: Ye-Rim</p>
 </footer>
 
 <script>
@@ -500,6 +579,7 @@
   var CONFIG = {
     formspree: 'xwlbbnbb',     // Formspree 폼 ID (https://formspree.io/f/ 뒤의 글자)
     sender: '예림',      // 페이지에 보이는 보내는 사람 이름
+    senderEn: 'Yerim',   // 영상 아래 손글씨 이름
     video: 'https://youtu.be/Qv4AMUmkMFo',  // 유튜브(일부 공개) 또는 구글 드라이브 영상 링크
     vertical: false      // 휴대폰 세로 영상이면 true, 가로 영상이면 false
   };
@@ -549,7 +629,7 @@
   var stage = $('stage'), screen = $('screen'), card = $('card');
   var yt = null, ytReady = false, wantPlay = false;
   screen.className = 'screen ' + (BOOT.vertical ? 'v' : 'h');
-  $('stageCap').textContent = meI + '의 영상편지';
+  $('stageCap').textContent = 'a letter from ' + (CONFIG.senderEn || 'me');
 
   // 눈: 뒤쪽 층(작고 느림)과 앞쪽 층(크고 부드러움), 바람이 천천히 오감
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -587,8 +667,8 @@
     requestAnimationFrame(tick);
     new IntersectionObserver(function(e){ var vis = e[0].isIntersecting; if (vis && !run) { run = true; last = 0; requestAnimationFrame(tick); } else if (!vis) run = false; }).observe(cv);
   }
-  snowLayer($('snowfall'),  { max: 110, per: 7000,  zMin: 0,  zMax: 1, r: [.5, 1.9], v: [.25, 1.0], a: [.35, .9] });
-  snowLayer($('snowfront'), { max: 9,   per: 40000, zMin: .7, zMax: 1, r: [2.4, 3.8], v: [1.2, 1.9], a: [.45, .75], soft: true });
+  snowLayer($('snowfall'),  { max: 70,  per: 1300,  zMin: 0,  zMax: 1, r: [.5, 1.9], v: [.25, 1.0], a: [.35, .9] });
+  snowLayer($('snowfront'), { max: 6,   per: 14000, zMin: .7, zMax: 1, r: [2.4, 3.8], v: [1.2, 1.9], a: [.45, .75], soft: true });
 
   if (ytId) {
     window.onYouTubeIframeAPIReady = function(){
@@ -650,7 +730,7 @@
     var cover = fold.querySelector('.fold-cover'), inside = fold.querySelector('.fold-inside');
 
     // 1) 살짝 들림: 기울기를 펴며 떠오름
-    await anim(fold, [{ transform: 'translateY(0) rotate(-4deg) scale(1)' }, { transform: 'translateY(-26px) rotate(0deg) scale(1.08)' }],
+    await anim(fold, [{ transform: 'translateY(0) rotate(5deg) scale(1)' }, { transform: 'translateY(-26px) rotate(0deg) scale(1.08)' }],
                { duration: 320, easing: EASE_OUT });
     // 2) 펼쳐짐: 표지가 왼쪽 접힌 선을 따라 열리고, 펼친 카드가 가운데로 옴
     await Promise.all([
