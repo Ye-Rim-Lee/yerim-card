@@ -212,7 +212,7 @@
     .skip.loud{background:var(--cream); color:var(--ink); border-radius:var(--radius-sm)}
 
     /* ── 편지와 주소 ── */
-    .letter{padding:var(--space-6) 0 var(--space-5); opacity:0; transform:translateY(16px);
+    .letter{padding-top:var(--space-6); padding-bottom:var(--space-6); opacity:0; transform:translateY(16px);
       transition:opacity 360ms var(--ease-out), transform 480ms var(--ease-out)}
     .letter.in{opacity:1; transform:none}
     .done.in{animation:doneIn 320ms var(--ease-out)}
@@ -250,6 +250,27 @@
     #picked{font-size:15px} #picked .zip{font-family:var(--serif); font-weight:700; letter-spacing:.04em}
     .stage-cap{font-size:14px}
     footer .caption{font-size:13px}
+
+    /* ── 여백: 가까운 것은 붙이고, 덩어리 사이는 넓게 ── */
+    .wrap{padding-left:20px; padding-right:20px}
+    .letter-photo{margin-bottom:var(--space-5)}
+    .letter-lead{margin-bottom:20px}
+    .replay{margin-bottom:0}
+    main.card{background:none; border:0; box-shadow:none; padding:0; margin:56px 0 0; padding-top:40px; border-top:1px solid var(--rule)}
+    .card .headline{margin:0 0 8px}
+    .note{margin:0 0 36px}
+    .field{margin-bottom:28px}
+    label{margin-bottom:10px}
+    .hint{margin-top:8px}
+    details.en-edit{margin-top:14px}
+    #picked{margin-top:10px; padding:14px 16px}
+    .envelope{margin:8px 0 32px}
+    .err{margin:0 0 12px}
+    .btn-primary{margin-top:4px}
+    .done{padding:var(--space-4) 0 var(--space-2)}
+    .done .headline{margin-bottom:12px}
+    footer{padding:40px 20px calc(40px + env(safe-area-inset-bottom))}
+    footer .credits{max-width:34em; margin:10px auto 0}
 
     @media (prefers-reduced-motion: reduce){
       .enter,.hero-photo.enter{animation:none; opacity:1; transform:none}
