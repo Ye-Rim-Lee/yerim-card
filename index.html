@@ -295,7 +295,7 @@
     .fold-inside{background:#f1eadc; box-shadow:0 1px 1px rgba(0,0,0,.45), 0 18px 34px -12px rgba(0,0,0,.8);
       display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--ink)}
     .fold-inside::before{content:""; position:absolute; inset:8px; border:1.5px dotted #a9a395}
-    .fold-msg{font-family:var(--script); font-size:26px; line-height:1}
+    .fold-msg{font-family:var(--script); font-size:30px; line-height:1.05; text-align:center}
     .fold-sign{font-family:var(--serif); font-size:12px; color:var(--ink-muted)}
     .fold-cover{transform-origin:0 50%; transform-style:preserve-3d}
     .fold-front,.fold-back{backface-visibility:hidden; -webkit-backface-visibility:hidden}
@@ -590,7 +590,7 @@
     fold.className = 'fold';
     fold.style.cssText = 'left:' + (r.left + r.width / 2 - w / 2) + 'px;top:' + (r.top + r.height / 2 - h / 2) + 'px;width:' + w + 'px;height:' + h + 'px';
     fold.innerHTML =
-      '<div class="fold-inside"><span class="fold-msg">Happy 2027</span><span class="fold-sign">' + me + '</span></div>' +
+      '<div class="fold-inside"><span class="fold-msg">Happy<br>2027</span></div>' +
       '<div class="fold-cover"><div class="fold-front">' + face.innerHTML + '</div><div class="fold-back"></div></div>';
     document.body.appendChild(fold);
     card.style.visibility = 'hidden';
@@ -605,7 +605,7 @@
       anim(fold, [{ transform: 'translateY(-26px) rotate(0deg) scale(1.08)' }, { transform: 'translate(' + (w * .54) + 'px, -26px) rotate(0deg) scale(1.08)' }],
            { duration: 640, easing: EASE_IN_OUT })
     ]);
-    await wait(220);
+    await wait(440);
 
     // 3) 영상으로: 속지가 영상 자리까지 커지고 밤이 걷힘
     stage.classList.add('open', 'seq'); stage.setAttribute('aria-hidden', 'false');
