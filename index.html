@@ -192,7 +192,7 @@
     .stage{position:fixed; inset:0; z-index:20; background:#050505; opacity:0; visibility:hidden; overflow:hidden;
       transition:opacity 200ms var(--ease-out), visibility 0s linear 200ms}
     .stage.open{opacity:1; visibility:visible; transition:opacity 320ms var(--ease-out), visibility 0s}
-    .stage-photo{position:absolute; left:0; right:0; bottom:0; height:52%; width:100%; object-fit:cover; object-position:58% 40%}
+    .stage-photo{position:absolute; left:0; right:0; bottom:0; height:42%; width:100%; object-fit:cover; object-position:58% 40%}
     .stage-inner{transform:translateY(16px) scale(.97); transition:transform 200ms var(--ease-out)}
     .stage.open .stage-inner{transform:none; transition:transform 420ms var(--ease-drawer)}
     .stage-inner{position:relative; z-index:1; width:min(100% - 32px, 760px); margin:calc(env(safe-area-inset-top) + 9svh) auto 0; text-align:center}
@@ -526,7 +526,6 @@
       f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       screen.replaceChild(f, $('player'));
     }
-    setTimeout(function(){ $('skip').focus({ preventScroll: true }); }, 50);
   }
   function closeStage(){
     wantPlay = false;
