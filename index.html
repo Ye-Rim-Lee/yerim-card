@@ -730,12 +730,16 @@
     var cover = fold.querySelector('.fold-cover'), inside = fold.querySelector('.fold-inside');
 
     // 1) 살짝 들림: 기울기를 펴며 떠오름
-    await anim(fold, [{ transform: 'translateY(0) rotate(5deg) scale(1)' }, { transform: 'translateY(-26px) rotate(0deg) scale(1.08)' }],
-               { duration: 320, easing: EASE_OUT });
-    // 2) 펼쳐짐: 표지가 왼쪽 접힌 선을 따라 열리고, 펼친 카드가 가운데로 옴
+    // 화면 정가운데까지 거리 (카드 중심 → 화면 중심)
+    var dx = Math.round(innerWidth / 2 - (r.left + r.width / 2));
+    var dy = Math.round(innerHeight * .48 - (r.top + r.height / 2));
+    // 1) 들림: 기울기를 펴며 떠올라 화면 가운데로 이동
+    await anim(fold, [{ transform: 'translate(0px, 0px) rotate(5deg) scale(1)' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(0deg) scale(1.08)' }],
+               { duration: 460, easing: EASE_OUT });
+    // 2) 펼쳐짐: 표지가 왼쪽 접힌 선을 따라 열리면서, 펼친 카드 전체가 가운데에 오도록 오른쪽으로 반 칸 이동
     await Promise.all([
       anim(cover, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-172deg)' }], { duration: 640, easing: EASE_IN_OUT }),
-      anim(fold, [{ transform: 'translateY(-26px) rotate(0deg) scale(1.08)' }, { transform: 'translate(' + (w * .54) + 'px, -26px) rotate(0deg) scale(1.08)' }],
+      anim(fold, [{ transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(0deg) scale(1.08)' }, { transform: 'translate(' + (dx + w * .54) + 'px,' + dy + 'px) rotate(0deg) scale(1.08)' }],
            { duration: 640, easing: EASE_IN_OUT })
     ]);
     await wait(440);
