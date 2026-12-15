@@ -330,6 +330,25 @@
     details.en-edit[open] summary::after{transform:translateY(1px) rotate(-135deg)}
     #picked{font-size:15px; line-height:1.6} #picked .en{font-size:13.5px; line-height:1.5; color:var(--ink-muted)}
 
+    /* ── 주소란 · 여백 ── */
+    #form .field{margin-bottom:28px}
+    #form label.label{margin-bottom:8px}
+    #form input,#form textarea{padding:14px 16px; min-height:52px}
+    #form textarea{min-height:108px; resize:vertical}
+    #form .hint{margin-top:8px}
+    .addr-search{appearance:none; width:100%; min-height:52px; display:flex; align-items:center; gap:10px; padding:0 16px; cursor:pointer;
+      font-family:var(--serif); font-size:17px; text-align:left}
+    .addr-search .ic{width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round}
+    .addr-search.done{min-height:44px; width:auto; padding:0 2px; border:0; background:none; font-size:14px; font-weight:700; margin-top:10px}
+    #picked{margin-top:0; padding:14px 16px}
+    .addr-search.done{order:2}
+    #pcWrap{margin-top:10px}
+    details.en-edit{margin-top:6px}
+    details.en-edit .field{margin:4px 0 0}
+    .envelope{margin:8px 0 36px}
+    #form .btn-primary{min-height:54px; margin-top:8px}
+    .err{margin:0 0 12px}
+
     @media (prefers-reduced-motion: reduce){
       .enter,.hero-photo.enter{animation:none; opacity:1; transform:none}
       .card3d .face::after{animation:none} .snowfall,.snowfront{display:none}
@@ -402,11 +421,12 @@
       </div>
 
       <div class="field">
-        <label class="label" for="addrShow">주소</label>
-        <div class="row">
-          <input id="addrShow" readonly placeholder="오른쪽 버튼으로 검색">
-          <button type="button" class="btn btn-pine" id="btnSearch">주소 검색</button>
-        </div>
+        <label class="label" for="btnSearch">주소</label>
+        <input id="addrShow" type="hidden">
+        <button type="button" class="addr-search" id="btnSearch">
+          <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17"/></svg>
+          <span class="addr-label" id="btnSearchLabel">주소 검색</span>
+        </button>
         <div id="pcWrap"><button type="button" id="pcClose" aria-label="주소 검색 닫기">×</button></div>
         <div id="picked">
           <div><span class="zip" id="pZip"></span><span id="pKo"></span></div>
@@ -705,6 +725,7 @@
     $('pKo').textContent = road + (state.extraKo ? ' (' + state.extraKo + ')' : '');
     $('pEn').textContent = roadEn;
     $('picked').style.display = 'block';
+    $('btnSearch').classList.add('done'); $('btnSearchLabel').textContent = '다른 주소로 다시 검색';
     closeSearch();
     hideErr();
     render();
