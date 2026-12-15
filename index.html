@@ -192,11 +192,12 @@
     .stage{position:fixed; inset:0; z-index:20; background:#050505; opacity:0; visibility:hidden; overflow:hidden;
       transition:opacity 200ms var(--ease-out), visibility 0s linear 200ms}
     .stage.open{opacity:1; visibility:visible; transition:opacity 320ms var(--ease-out), visibility 0s}
-    .stage-photo{position:absolute; left:0; right:0; bottom:0; height:42%; width:100%; object-fit:cover; object-position:58% 40%}
+    .stage-photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 60%}
+    .stage-dim{position:absolute; inset:0; background:rgba(8,7,5,.68)}
     .stage-inner{transform:translateY(16px) scale(.97); transition:transform 200ms var(--ease-out)}
     .stage.open .stage-inner{transform:none; transition:transform 420ms var(--ease-drawer)}
     .stage-inner{position:relative; z-index:1; width:min(100% - 32px, 760px); margin:calc(env(safe-area-inset-top) + 9svh) auto 0; text-align:center}
-    @media (min-aspect-ratio: 1/1){ .stage-photo{height:100%; object-position:70% 50%} .stage-inner{margin-top:8svh; width:min(100% - 64px, 64svh * 1.6)} }
+    @media (min-aspect-ratio: 1/1){ .stage-inner{margin-top:8svh; width:min(100% - 64px, 64svh * 1.6)} }
     .screen{background:#000; margin:0 auto; box-shadow:0 0 0 1px rgba(245,239,227,.18)}
     .screen.h{width:100%} .screen.v{width:min(100%, 44svh)}
     .screen>#player,.screen iframe{display:block; width:100%; border:0; background:#000}
@@ -355,7 +356,8 @@
 </header>
 
 <div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="영상편지" aria-hidden="true">
-  <img class="stage-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Candle_1_(Unsplash).jpg?width=1600" alt="" loading="lazy">
+  <img class="stage-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_window_and_curtain_with_outside_after_a_snowfall.JPG?width=1470" alt="">
+  <div class="stage-dim"></div>
   <div class="stage-inner">
     <div class="screen" id="screen"><div id="player"></div></div>
     <p class="stage-cap" id="stageCap"></p>
@@ -438,7 +440,6 @@
 <footer>
   <p class="caption" id="foot"></p>
   <p class="credits">Photographs: <a href="https://commons.wikimedia.org/wiki/File:View_of_window_and_curtain_with_outside_after_a_snowfall.JPG">Tomwsulcer</a> (CC0) ·
-    <a href="https://commons.wikimedia.org/wiki/File:Candle_1_(Unsplash).jpg">David Monje</a> (CC0) ·
     <a href="https://commons.wikimedia.org/wiki/File:Snowy_Hervanta_evening_(5283088757).jpg">Miia Ranta</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>) — via Wikimedia Commons</p>
 </footer>
 
