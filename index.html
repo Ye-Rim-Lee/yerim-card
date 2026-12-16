@@ -18,7 +18,7 @@
   <meta name="theme-color" content="#f4ebdd">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Gowun+Batang:wght@400;700&family=Cormorant+Infant:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Gowun+Batang:wght@400;700&family=Cormorant+Infant:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
   <style>
     /* ── Pine & Paper 디자인 시스템 토큰 ── */
@@ -425,6 +425,7 @@
     /* 편지 */
     .letter-pol{width:min(76%, 300px); margin:4px auto 40px; transform:rotate(1.6deg)}
     .letter-pol .pol-img{aspect-ratio:4/5} .letter-pol img{object-position:60% 30%}
+    .pol-place{position:absolute; left:0; right:0; bottom:14px; text-align:center; font-family:var(--latin); font-style:italic; font-size:15px; letter-spacing:.02em; color:#6e625a}
     .replay{border-radius:999px; border-color:var(--teal); color:var(--teal)}
     main.card{border-top:1px dashed var(--sepia)}
 
@@ -476,6 +477,7 @@
         <canvas class="snowfall" id="snowfall" aria-hidden="true"></canvas>
         <canvas class="snowfront" id="snowfront" aria-hidden="true"></canvas>
       </div>
+      <figcaption class="pol-hand">From. Yerim</figcaption>
     </figure>
     <button type="button" class="card3d" id="card" aria-label="카드 열기">
       <span class="face"><svg class="tree"><use href="#tree"/></svg><span class="for">For you</span><span class="seal"></span></span>
@@ -495,7 +497,7 @@
 </div>
 
 <div class="wrap letter" id="letter" hidden>
-  <figure class="polaroid letter-pol"><div class="pol-img"><img src="photos/letter.jpg" alt="반짝이는 불빛과 장식으로 꾸민 커다란 크리스마스트리" loading="lazy"></div><figcaption class="pol-hand">for you, this winter</figcaption></figure>
+  <figure class="polaroid letter-pol"><div class="pol-img"><img src="photos/letter.jpg" alt="반짝이는 불빛과 장식으로 꾸민 커다란 크리스마스트리" loading="lazy"></div><figcaption class="pol-place">the Domain, Austin, TX</figcaption></figure>
   <p class="letter-lead" id="lead"></p>
   <button type="button" class="replay" id="replay">영상 다시 보기</button>
 
@@ -616,9 +618,9 @@
   var me = BOOT.sender || '나';
   var meI = hasBatchim(me.slice(-1)) ? me + '이' : me;   // 예림 → 예림이
   $('lead').textContent = '올 한 해를 마무리하며 저에게 소중한 당신께 연말카드를 보내드리려합니다. ' +
-                          '아래 주소만 남겨주신 후 언젠가 찾아올 당신을 위한 카드를 기다려주세요.';
+                          '아래 주소를 남겨주신 뒤, 언젠가 찾아올 깜짝 카드를 기다려주세요.';
   $('privacy').textContent = '주소는 카드를 보내는 데만 쓰고, 저만 볼 수 있는 곳에 저장돼요.';
-  $('msgLabel').textContent = me + '에게 한마디';
+  $('msgLabel').textContent = '텍사스에서 설치고 있는 ' + meI + '에게 한마디';
   $('foot').textContent = 'December 2026 · Austin, Texas · ' + me;
   if (BOOT.to && !/\s/.test(BOOT.to) && BOOT.to.length >= 3) $('nameKo').value = BOOT.to;
 
