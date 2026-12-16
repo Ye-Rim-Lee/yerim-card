@@ -421,6 +421,8 @@
       background:repeating-linear-gradient(90deg, #e9e2d4 0 9px, transparent 9px 18px)}
     .screen::before{top:4px} .screen::after{bottom:4px}
     .stage-cap{font-family:var(--script); font-size:30px; color:#f1e7d6; margin:18px 0 4px}
+    .screen.v{width:min(100%, 36svh)} .stage-inner:has(.screen.v){margin-top:calc(env(safe-area-inset-top) + 5svh)}
+    .screen.v + .stage-cap{margin-top:12px}
 
     /* 편지 */
     .letter-pol{width:min(76%, 300px); margin:4px auto 40px; transform:rotate(1.6deg)}
@@ -582,8 +584,8 @@
     formspree: 'xwlbbnbb',     // Formspree 폼 ID (https://formspree.io/f/ 뒤의 글자)
     sender: '예림',      // 페이지에 보이는 보내는 사람 이름
     senderEn: 'Yerim',   // 영상 아래 손글씨 이름
-    video: 'https://drive.google.com/file/d/142qx_NEe_gEquUiYDpKCvmyCSAYXtgX2/view?usp=sharing',  // 유튜브(일부 공개) 또는 구글 드라이브 영상 링크
-    vertical: false      // 휴대폰 세로 영상이면 true, 가로 영상이면 false
+    video: 'https://youtube.com/shorts/hhR8DfPElTo?feature=share',  // 유튜브(일부 공개) 또는 구글 드라이브 영상 링크
+    vertical: true       // 휴대폰 세로 영상이면 true, 가로 영상이면 false
   };
   /* ─────────────────────────────────────────────── */
 
