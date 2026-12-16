@@ -584,8 +584,9 @@
     formspree: 'xwlbbnbb',     // Formspree 폼 ID (https://formspree.io/f/ 뒤의 글자)
     sender: '예림',      // 페이지에 보이는 보내는 사람 이름
     senderEn: 'Yerim',   // 영상 아래 손글씨 이름
-    video: 'https://youtube.com/shorts/hhR8DfPElTo?feature=share',  // 유튜브(일부 공개) 또는 구글 드라이브 영상 링크
-    vertical: true       // 휴대폰 세로 영상이면 true, 가로 영상이면 false
+    video: 'https://youtu.be/W2ESyRWhl7w',  // 유튜브(일부 공개) 또는 구글 드라이브 영상 링크
+    vertical: true,      // 휴대폰 세로 영상이면 true, 가로 영상이면 false
+    end: 106             // 영상이 실제로 끝나는 초 (1:46). 뒤에 붙인 빈 화면은 안 보여줌. 없으면 0
   };
   /* ─────────────────────────────────────────────── */
 
@@ -674,14 +675,29 @@
   snowLayer($('snowfall'),  { max: 70,  per: 1300,  zMin: 0,  zMax: 1, r: [.5, 1.9], v: [.25, 1.0], a: [.35, .9] });
   snowLayer($('snowfront'), { max: 6,   per: 14000, zMin: .7, zMax: 1, r: [1.8, 2.6], v: [1.1, 1.7], a: [.75, .95] });
 
+  // 실제 영상 끝(END)에 닿으면 멈추고 주소란으로 — 다시 보기 후에도 빈 화면이 안 나오게 직접 확인
+  var END = +CONFIG.end || 0, watchT = null;
+  function stopWatch(){ if (watchT) { clearInterval(watchT); watchT = null; } }
+  function watchEnd(){
+    stopWatch(); if (!END) return;
+    watchT = setInterval(function(){
+      try { if (yt.getCurrentTime() >= END - 0.25) { yt.pauseVideo(); finished(); } } catch (e) {}
+    }, 200);
+  }
+  function finished(){ stopWatch(); if (stage.classList.contains('open')) toLetter(); }
+
   if (ytId) {
     window.onYouTubeIframeAPIReady = function(){
       yt = new YT.Player('player', {
         videoId: ytId,
-        playerVars: { controls: 0, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, disablekb: 1, origin: location.origin },
+        playerVars: Object.assign({ controls: 0, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, disablekb: 1, origin: location.origin },
+                                  END ? { end: END } : {}),
         events: {
           onReady: function(){ ytReady = true; if (wantPlay) yt.playVideo(); },
-          onStateChange: function(e){ if (e.data === YT.PlayerState.ENDED) toLetter(); },
+          onStateChange: function(e){
+            if (e.data === YT.PlayerState.ENDED) finished();
+            if (e.data === YT.PlayerState.PLAYING) watchEnd(); else stopWatch();
+          },
           onError: function(){ $('skip').classList.add('loud'); $('skip').textContent = '주소 남기러 가기 →'; }
         }
       });
@@ -771,6 +787,7 @@
   }
   function closeStage(){
     wantPlay = false;
+    stopWatch();
     if (yt && ytReady && yt.pauseVideo) { try { yt.pauseVideo(); } catch (e) {} }
     stage.classList.remove('open', 'seq'); stage.setAttribute('aria-hidden', 'true');
     card.style.visibility = '';
